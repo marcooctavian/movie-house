@@ -12,12 +12,23 @@ Screenbox **0.25.1** (3 Dec 2026).
 claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **MVP** (Phase 2), **v1** (Phase 3),
 **Later** (Phase 4), **No** = deliberately not built (reason in the note).
 
+## MVP scope (narrowed 3 Dec 2026)
+
+The MVP holds only what the brief's Phase 2 list and its definition of done need: the player, single-file
+conversion with the 10 goals, the queue with pause and crash recovery, GPU encoding, never overwriting originals,
+the size estimate and ETA, and accessibility (costly to retrofit). Format coverage stays in the MVP because FFmpeg
+provides it and the fixture suite must pass. Everything else moved to v1.
+
+The 10 MVP goals: Make it smaller · Play on my phone · Play on my TV · Share on Discord (10 MB) · Send by email
+(25 MB) · Upload to the web · Archive (high-quality AV1) · Keep as is, new container · Extract the audio · Convert
+audio.
+
 ## Totals
 
 | Reel phase | Features |
 | --- | --- |
-| MVP | 97 |
-| v1 | 79 |
+| MVP | 66 |
+| v1 | 110 |
 | Later | 40 |
 | No | 11 |
 | **Total** | **227** |
@@ -27,10 +38,10 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | Feature | HB | AVC | SB | Reel | Note |
 | --- | --- | --- | --- | --- | --- |
 | Open any file FFmpeg can demux (MKV, MP4, MOV, AVI, WebM, FLV, TS/M2TS, WMV, MPEG-PS, 3GP, OGG…) | ● | ● | ● | MVP | SB uses LibVLC; Reel uses FFmpeg for both play and convert |
-| Professional source codecs (ProRes, DNxHR, CineForm, XAVC, XDCAM) | ● | ◐ |  | MVP | Comes with FFmpeg; fixture-tested |
+| Professional source codecs (ProRes, DNxHR, CineForm, XAVC, XDCAM) | ● | ◐ |  | v1 | Comes with FFmpeg; fixture-tested |
 | Image sequences as input |  |  |  | v1 | Brief requirement; none of the three exposes it |
 | Audio-only input (MP3, FLAC, WAV, AAC, OGG, Opus, APE, WMA…) | ● | ● | ● | MVP | |
-| Drag-and-drop files and folders onto the window | ● | ● | ● | MVP | |
+| Drag-and-drop files and folders onto the window | ● | ● | ● | MVP | Folders: v1 |
 | Drop onto the taskbar button |  |  |  | v1 | Brief requirement |
 | Open folder / batch import | ● | ● | ● | v1 | |
 | Recursive folder scan, with file-type exclusions | ● |  |  | v1 | |
@@ -71,7 +82,7 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | H.264 software (x264) | ● | ● |  | MVP | Needs a GPL build (D-004) |
 | H.265/HEVC software (x265, 8/10/12-bit) | ● | ● |  | MVP | Needs a GPL build (D-004) |
 | AV1 software (SVT-AV1) | ● | ● |  | MVP | |
-| VP9 (and VP8) | ● |  |  | MVP | VP8: v1 |
+| VP9 (and VP8) | ● |  |  | v1 | VP8: v1 |
 | ProRes | ● |  |  | v1 | *Edit-friendly* goal |
 | DNxHR | ● |  |  | v1 | |
 | MPEG-2 / MPEG-4 Part 2 | ● | ● |  | v1 | MPEG-2 is in the brief |
@@ -97,20 +108,20 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | Feature | HB | AVC | SB | Reel | Note |
 | --- | --- | --- | --- | --- | --- |
 | Constant quality (RF / CRF / CQ) | ● | ● |  | MVP | Shown as the 5-step Size ↔ Quality control |
-| Average bitrate | ● | ● |  | MVP | Advanced |
+| Average bitrate | ● | ● |  | v1 | Advanced |
 | Target file size | ◐ | ● |  | MVP | HB via bitrate; Reel computes it (*Share on Discord*) |
 | Multi-pass, turbo first pass | ● | ● |  | v1 | |
 | Encoder speed presets, tunes, profiles, levels | ● |  |  | v1 | Advanced |
 | Custom encoder option string | ● |  |  | v1 | Advanced |
-| Bit depth 8/10/12 | ● |  |  | MVP | Auto (10-bit for HDR) |
-| Frame rate: same as source, constant, peak | ● | ● |  | MVP | |
-| Compress by percentage or target size, with strategy (keep FPS / resolution) |  | ● |  | MVP | *Make it smaller* |
+| Bit depth 8/10/12 | ● |  |  | v1 | Auto (10-bit for HDR) |
+| Frame rate: same as source, constant, peak | ● | ● |  | v1 | |
+| Compress by percentage or target size, with strategy (keep FPS / resolution) |  | ● |  | v1 | *Make it smaller* |
 
 ## 7. HDR and colour
 
 | Feature | HB | AVC | SB | Reel | Note |
 | --- | --- | --- | --- | --- | --- |
-| HDR10 static metadata passthrough | ● |  |  | MVP | |
+| HDR10 static metadata passthrough | ● |  |  | v1 | |
 | HDR10+ and Dolby Vision passthrough | ● |  |  | v1 | |
 | HDR → SDR tone mapping on convert | ● | ◐ |  | MVP | *Play on my phone*, *Discord* |
 | HDR tone mapping on playback |  |  | ◐ | MVP | libmpv/libplacebo; SB relies on LibVLC defaults |
@@ -120,7 +131,7 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 
 | Feature | HB | AVC | SB | Reel | Note |
 | --- | --- | --- | --- | --- | --- |
-| Automatic black-bar crop | ● |  |  | MVP | |
+| Automatic black-bar crop | ● |  |  | v1 | |
 | Custom crop | ● | ● |  | v1 | |
 | Scale / resolution limit / no upscaling | ● | ● |  | MVP | |
 | Anamorphic modes, modulus | ● |  |  | v1 | |
@@ -128,7 +139,7 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | Pad (add borders) | ● |  |  | v1 | |
 | Rotate and flip | ● | ● |  | v1 | |
 | Detelecine | ● | ● |  | v1 | |
-| Interlace detection + deinterlace (yadif, bwdif, decomb) | ● | ● |  | MVP | Automatic, only when needed |
+| Interlace detection + deinterlace (yadif, bwdif, decomb) | ● | ● |  | v1 | Automatic, only when needed |
 | Denoise (NLMeans, HQDN3D) | ● | ● |  | v1 | |
 | Sharpen, deblock, chroma smooth | ● | ● |  | v1 | |
 | Grayscale | ● |  |  | v1 | |
@@ -142,13 +153,13 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | --- | --- | --- | --- | --- | --- |
 | Encoders: AAC, MP3, Opus, Vorbis | ● | ● |  | MVP | FFmpeg's own AAC (no `libfdk_aac`, non-free) |
 | Encoders: FLAC, ALAC, WAV/PCM | ● | ● |  | MVP | |
-| Encoders: AC3, E-AC3 | ● |  |  | MVP | |
+| Encoders: AC3, E-AC3 | ● |  |  | v1 | |
 | TrueHD encoding | ● |  |  | Later | |
 | Auto passthrough when compatible, with fallback encoder | ● | ● |  | MVP | |
 | Track selection rules by language | ● |  |  | v1 | MVP: keep all or first |
 | Keep, remove or add external audio tracks |  | ● |  | v1 | |
 | Mixdown (mono, stereo, 5.1, Pro Logic II) | ● | ● |  | MVP | Automatic per goal |
-| Sample rate, bitrate, VBR quality | ● | ● |  | MVP | Advanced |
+| Sample rate, bitrate, VBR quality | ● | ● |  | v1 | Advanced |
 | Gain, dynamic range compression, normalise | ● | ◐ |  | v1 | |
 | Keep track names | ● |  |  | MVP | |
 
@@ -177,12 +188,12 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 
 | Feature | HB | AVC | SB | Reel | Note |
 | --- | --- | --- | --- | --- | --- |
-| One-click goals in plain words (*smaller, phone, TV, Discord, audio, GIF*) |  | ◐ |  | MVP | AVC has per-tool screens; Reel's goals are its own design |
-| Device presets (Apple, Android, TV, consoles, Chromecast, Roku…) | ● | ● |  | MVP | Inside the *phone* and *TV* goals |
+| One-click goals in plain words (*smaller, phone, TV, Discord, audio, GIF*) |  | ◐ |  | MVP | AVC has per-tool screens; Reel's goals are its own design. *Make a GIF* arrives in v1 |
+| Device presets (Apple, Android, TV, consoles, Chromecast, Roku…) | ● | ● |  | MVP | Inside the *phone* and *TV* goals; no separate device list at MVP |
 | Social/web presets (Discord 10 MB, YouTube upload) | ● | ◐ |  | MVP | |
 | Professional presets (ProRes, DNxHR, FFV1 preservation) | ● |  |  | v1 | *Edit-friendly*, *Archive* goals |
 | Save custom presets; favourites | ● | ● |  | v1 | Favourites pinned on Home |
-| Set a default preset | ● |  |  | MVP | Reel remembers the last goal per file type |
+| Set a default preset | ● |  |  | v1 | Reel remembers the last goal per file type |
 | Import/export presets (JSON) | ● |  |  | v1 | Reel's own schema; HB files never copied |
 | Remember last settings | ◐ | ● |  | MVP | |
 
@@ -193,7 +204,7 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | Queue with progress per job | ● | ● |  | MVP | |
 | Pause / resume | ● |  |  | MVP | Instant freeze plus chunk-level durability (D-005) |
 | Cancel; re-queue | ● |  |  | MVP | |
-| Reorder (move up, top, bottom) | ● |  |  | MVP | |
+| Reorder (move up, top, bottom) | ● |  |  | v1 | |
 | Crash isolation (UI survives an encoder crash) | ● |  |  | MVP | Separate process |
 | Queue recovery after a crash or restart | ● |  |  | MVP | SQLite; resumes from last chunk |
 | When done: notify, sleep, shut down, custom command | ● | ◐ |  | MVP | Notify in MVP; others v1 |
@@ -201,7 +212,7 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | Start later (scheduled) | ● |  |  | Later | |
 | Pause on battery or low disk space | ● |  |  | v1 | |
 | Queue import/export | ● |  |  | Later | |
-| Queue statistics (speed) | ● |  |  | MVP | Speed shown on the job card |
+| Queue statistics (speed) | ● |  |  | v1 | Speed shown on the job card |
 | History of finished jobs | ◐ | ● |  | MVP | Recent list on Home |
 | Auto-open output folder | ◐ | ● |  | MVP | *Show in folder* on the Done card instead |
 | Output naming with placeholders; batch rename patterns | ● | ◐ |  | v1 | |
@@ -211,14 +222,14 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 
 | Feature | HB | AVC | SB | Reel | Note |
 | --- | --- | --- | --- | --- | --- |
-| Still previews of the output | ● |  |  | MVP | |
-| Live preview: encode a short clip with current settings | ● | ◐ |  | MVP | 10-second preview |
+| Still previews of the output | ● |  |  | v1 | |
+| Live preview: encode a short clip with current settings | ● | ◐ |  | v1 | 10-second preview |
 | Size estimate before encoding |  |  |  | MVP | Reel-specific; from sample encodes |
 | Honest ETA |  |  |  | MVP | Reel-specific |
 | Side-by-side quality compare |  |  |  | v1 | Brief |
 | Play while converting (*Watch so far*) |  |  |  | v1 | Brief |
 | Activity log; per-job log | ● |  |  | MVP | *Details* on the job card |
-| Show / copy the FFmpeg command |  |  |  | MVP | Reel-specific |
+| Show / copy the FFmpeg command |  |  |  | v1 | Reel-specific |
 
 ## 15. Editing tools
 
@@ -272,9 +283,9 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | --- | --- | --- | --- | --- | --- |
 | Plays within 1 s of opening |  |  | ◐ | MVP | Brief requirement |
 | Play / pause, seek, volume | ◐ | ◐ | ● | MVP | HB/AVC only have preview players |
-| Playback speed 0.25–4× and custom | | | ● | MVP | |
-| Frame step forward/back | | | ● | MVP | |
-| Jump to percentage (0–9), start, end | | | ● | MVP | |
+| Playback speed 0.25–4× and custom | | | ● | v1 | |
+| Frame step forward/back | | | ● | v1 | |
+| Jump to percentage (0–9), start, end | | | ● | v1 | |
 | Resume position per file | | | ● | MVP | |
 | Volume boost to 200 % | | | ● | v1 | |
 | Repeat (off / all / one), shuffle | | | ● | v1 | |
@@ -287,7 +298,7 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | Video upscaling method (bilinear, super resolution) | | | ● | Later | libmpv scalers |
 | Equalizer, video adjustments (brightness, contrast) | | | | Later | Missing in all three |
 | Sleep timer | | | | Later | |
-| Media properties dialog | | | ● | MVP | Shown on the file card |
+| Media properties dialog | | | ● | v1 | Shown on the file card |
 
 ## 20. Player: tracks, subtitles, chapters
 
@@ -296,12 +307,12 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | Audio track selection | | | ● | MVP | |
 | Video track selection | | | ● | v1 | |
 | Subtitles: SRT, ASS (full styling), PGS, VobSub | | | ● | MVP | libmpv renders ASS exactly |
-| Load external subtitles (picker or drop) | | | ● | MVP | |
-| Auto-load matching subtitles from the folder | | | ● | MVP | |
-| Remember preferred subtitle language | | | ● | MVP | |
+| Load external subtitles (picker or drop) | | | ● | v1 | |
+| Auto-load matching subtitles from the folder | | | ● | v1 | |
+| Remember preferred subtitle language | | | ● | v1 | |
 | Subtitle delay | | | ● | v1 | |
 | Subtitle style override (size, background) | | | | v1 | Accessibility |
-| Chapter list and navigation | | | ● | MVP | Chapter ticks on the seek bar |
+| Chapter list and navigation | | | ● | v1 | Chapter ticks on the seek bar |
 
 ## 21. Player: window, gestures, keys
 
@@ -312,13 +323,13 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | Mini-player while browsing | | | ● | Later | |
 | Window size presets (50 %, 100 %, 150 %, fill) | | | ● | v1 | |
 | Controls auto-hide (1–5 s), cursor hides | | | ● | MVP | |
-| On-screen display for volume, speed, seek, tracks | | | ● | MVP | |
-| Elapsed / remaining time toggle | | | ● | MVP | |
+| On-screen display for volume, speed, seek, tracks | | | ● | v1 | |
+| Elapsed / remaining time toggle | | | ● | v1 | |
 | YouTube-style keys (K, J, L, M, F, C, <, >, ,/.) | | | ● | MVP | |
 | Configurable seek step; Ctrl/Shift modifiers | | | ● | v1 | |
-| System media keys and Windows media controls (SMTC) | | | ● | MVP | |
+| System media keys and Windows media controls (SMTC) | | | ● | v1 | |
 | Touch and mouse gestures (swipe to seek or change volume, configurable taps) | | | ● | v1 | |
-| Mouse wheel volume and seek | | | ● | MVP | |
+| Mouse wheel volume and seek | | | ● | v1 | |
 | Frame capture to a chosen folder | | | ● | v1 | Brief |
 | Gamepad control | | | ● | Later | |
 | Music visualiser | | | ● | Later | |
@@ -353,9 +364,9 @@ claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **
 | File-type associations | | | ● | v1 | |
 | Single instance / multiple instances setting | | | ● | MVP | Single instance |
 | Native notifications on completion | ● | | ● | MVP | |
-| Taskbar progress and jump lists | | | | MVP | Progress MVP; jump lists v1 |
+| Taskbar progress and jump lists | | | | v1 | |
 | Auto-update check | ● | | ● | v1 | Opt-in |
-| Portable mode | ● | | | MVP | Portable zip (D-007) |
+| Portable mode | ● | | | v1 | Portable zip (D-007) |
 | Command-line interface | ● | | | Later | `reel convert --goal smaller file.mkv` |
 | JSON progress output for scripts | ● | | | Later | |
 | Watch folders | | | | Later | None of the three has it |

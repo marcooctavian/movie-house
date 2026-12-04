@@ -7,7 +7,7 @@ confirmed with the owner first.
 - **Decision:** Local folder `C:\dev\Reel` and a public GitHub repository, both confirmed by the owner. The
   license is chosen in Phase 1, after checking which codec builds are bundled.
 
-## D-002: .NET 10 instead of .NET 8 — proposed, needs owner approval
+## D-002: .NET 10 instead of .NET 8 — approved by the owner, 3 Dec 2026
 - **Context:** The brief names .NET 8. Its support ended on 10 Nov 2026. .NET 10 (LTS) is supported to 14 Nov 2028;
   .NET 11 (STS) ends on the same date, so it gains nothing.
 - **Decision:** Target `net10.0` / `net10.0-windows`, Windows App SDK 2.7.
@@ -20,11 +20,13 @@ confirmed with the owner first.
   (4K HDR first frame in under 1 s, 60 fps, XAML overlays, resizing), try the OpenGL/ANGLE route, then LibVLCSharp.WinUI.
 - **Consequences:** `Reel.Playback.Mpv` sits behind `IPlayer`, so the fallback changes one project.
 
-## D-004: Reel's licence — open, needs owner decision
+## D-004: Reel is licensed GPL-3.0-or-later — decided by the owner, 3 Dec 2026
 - **Context:** The only prebuilt Windows libmpv (shinchiro) is GPLv3, because its FFmpeg is built with `--enable-gpl
   --enable-version3`. libmpv is loaded in-process. An LGPL libmpv would have to be built by Reel's CI (`-Dgpl=false`
   against an LGPL FFmpeg), and x264/x265 would be lost.
-- **Recommendation:** GPL-3.0-or-later (option A). It is both cheaper and better than MIT (option B).
+- **Decision:** GPL-3.0-or-later (option A). Bundle the shinchiro libmpv and a GPL FFmpeg build as published.
+- **Consequences:** x264 and x265 ship. Anyone who reuses Reel's code must use it under GPL too. `LICENSE`
+  and `THIRD_PARTY_NOTICES.md` follow, with the exact source location of every bundled binary.
 
 ## D-005: Conversion runs as `ffmpeg.exe` child processes, encoded in chunks
 - **Decision:** Probe with `ffprobe` JSON; encode with `ffmpeg -progress pipe:1 -nostats`. Video is encoded in about
@@ -49,3 +51,15 @@ confirmed with the owner first.
 ## D-009: No telemetry
 - **Decision:** Reel collects no usage data. Crash reports are written locally, and the user can choose to attach them to
   an issue.
+
+## D-010: Screen mockups approved
+- **Decision:** The owner approved the Home, Queue, Player and Advanced settings mockups on 3 Dec 2026
+  (https://claude.ai/artifact/CaShRbUoNxbuqAfXegrpdc). The UI is built from them. Elements they show that are not
+  in the MVP (the *Make a GIF* goal, *Compare*, *Watch so far*, *Preview 10 seconds*, *Copy command*, PiP, frame
+  capture, speed) are built in v1 and hidden until then.
+
+## D-011: MVP narrowed
+- **Context:** The first matrix put 97 features in the MVP. The owner asked for a narrower MVP.
+- **Decision:** The MVP holds only what the brief's Phase 2 list and definition of done need, plus accessibility.
+  66 features remain in the MVP; 31 moved to v1 (list in `research/feature-matrix.md`, "MVP scope"). The 10 MVP
+  goals no longer include *Make a GIF* or *Edit-friendly*; *Send by email (25 MB)* and *Keep as is* take their places.

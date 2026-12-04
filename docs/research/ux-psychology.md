@@ -70,7 +70,7 @@ action and satisfaction when options pile up.
 | Feature | Phase |
 | --- | --- |
 | One large drop zone that also opens a file picker; drop works anywhere in the window and on the taskbar button | MVP (taskbar: v1) |
-| Six one-click goals in plain words: *Make it smaller, Play on my phone, Play on my TV, Share on Discord, Extract the audio, Make a GIF* | MVP |
+| Six one-click goals in plain words: *Make it smaller, Play on my phone, Play on my TV, Share on Discord, Extract the audio, Make a GIF* | MVP (GIF: v1) |
 | A smart default goal is pre-selected from the file (a large 4K file → *Make it smaller*; an audio file → *Convert audio*) | MVP |
 | *Adjust…* opens Advanced; Advanced opens on a plain summary ("Smaller file, same look") with a 5-step Size ↔ Quality control | MVP |
 | *Show advanced settings* reveals codec, rate control, filters, tracks, container | MVP |
@@ -93,10 +93,10 @@ The labour illusion (Buell and Norton, 2011): people trust and value a result mo
 | **Originals are never overwritten**: output always gets a new name next to the source (`Name (smaller).mp4`); writing goes to a temp file and is renamed only on success | MVP |
 | Size estimate *before* encoding, from a 10-second sample encode, shown as a range | MVP |
 | Honest ETA: only shown after enough progress to be reliable; smoothed; shows "about" | MVP |
-| 10-second preview of the result before committing | MVP |
+| 10-second preview of the result before committing | v1 |
 | Side-by-side quality compare (split slider) on the result | v1 |
 | *Details* shows the exact FFmpeg command and live log (the labour illusion, plus transparency for experts) | MVP |
-| *Copy command* in Advanced, for people who want to run FFmpeg themselves | MVP |
+| *Copy command* in Advanced, for people who want to run FFmpeg themselves | v1 |
 | Hardware encoder fallback is stated in plain words ("Your GPU can't encode AV1, using the CPU: slower") | MVP |
 | Re-queue / *Convert again…* with the same or changed settings | MVP |
 
@@ -114,7 +114,7 @@ intense moment and its end. Progress bars that accelerate towards the end feel f
 
 | Feature | Phase |
 | --- | --- |
-| Progress ring on the job card and in the taskbar button (Windows taskbar progress) | MVP |
+| Progress ring on the job card (MVP); progress on the taskbar button (v1) | MVP / v1 |
 | Progress starts with visible preparation steps ("Reading file", "Testing GPU") so the bar never sits at 0 % | MVP |
 | Smooth, monotonic progress with a slight ease towards the end; never jumps backwards | MVP |
 | The "Done" moment: a calm card, **"Done — saved 1.2 GB"**, before/after size, time taken, *Play result*, *Show in folder*, *Compare* | MVP |
@@ -191,7 +191,7 @@ interrupted queue resumes on next start; settings changes in Advanced have *Rese
 | Feature | Phase |
 | --- | --- |
 | Every action reachable by keyboard; visible focus; logical tab order | MVP |
-| YouTube-style player keys: Space/K play-pause, J/L ±10 s, ←/→ ±5 s, ↑/↓ volume, M mute, F full screen, C captions, `,`/`.` frame step, `<`/`>` speed, 0–9 seek to 0–90 % | MVP |
+| YouTube-style player keys: Space/K play-pause, J/L ±10 s, ←/→ ±5 s, ↑/↓ volume, M mute, F full screen, C captions, `,`/`.` frame step, `<`/`>` speed, 0–9 seek to 0–90 % | MVP (frame step, speed and 0–9: v1) |
 | Narrator: every control named; progress announced at 10 % steps and on completion | MVP |
 | High-contrast themes honoured; no information by colour alone | MVP |
 | Text scales to 200 % without clipping; touch targets ≥ 44 px | MVP |

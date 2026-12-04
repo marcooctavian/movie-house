@@ -122,10 +122,9 @@ EncodePlan`, and `EncodePlan → ffmpeg arguments` is a second pure function. Bo
 tests; no FFmpeg is needed. Reel's presets are written from scratch; HandBrake's preset files are never copied (they
 are GPL-2.0).
 
-The ten MVP goals: Make it smaller · Play on my phone · Play on my TV · Share on Discord (10 MB) · Share on the web
-(YouTube upload) · Extract the audio · Convert audio (MP3/AAC/FLAC) · Edit-friendly (ProRes / DNxHR) · Archive
-(lossless-ish AV1 or HEVC) · Make a GIF (*Make a GIF* ships in v1; the MVP ten uses *Keep as is, new container*,
-i.e. a remux, in its place).
+The ten MVP goals: Make it smaller · Play on my phone · Play on my TV · Share on Discord (10 MB) · Send by email
+(25 MB) · Upload to the web · Archive (high-quality AV1) · Keep as is, new container (a remux) · Extract the audio ·
+Convert audio (MP3/AAC/FLAC). *Make a GIF* and *Edit-friendly* (ProRes / DNxHR) follow in v1.
 
 ### Hardware encoder detection
 
