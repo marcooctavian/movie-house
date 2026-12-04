@@ -1,0 +1,156 @@
+name: Native build - FFmpeg
+
+# Builds the FFmpeg that Movie House ships: FFmpeg-Builds' recipe with libdvdcss removed and unused libraries dropped
+# (docs/build/native-builds.md, D-012, D-013). Started by hand; tick "publish" to attach the result to a release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a GitHub release with the binaries and the complete source
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - build/native/ffmpeg/**
+      - scripts/check_no_dvdcss.py
+      - .github/workflows/native-ffmpeg.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-ffmpeg-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  recipe:
+    name: Check recipe
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepare FFmpeg-Builds
+        run: |
+          source build/native/ffmpeg/pins.env
+          git clone --quiet "$FFBUILDS_REPO" ffbuilds
+          git -C ffbuilds checkout --quiet "$FFBUILDS_COMMIT"
+          bash build/native/ffmpeg/prepare.sh ffbuilds
+      - name: Show FFmpeg configure flags
+        run: |
+          source build/native/ffmpeg/pins.env
+          cd ffbuilds
+          ./generate.sh "$TARGET" "$VARIANT" "$FFMPEG_ADDIN"
+          grep -o 'FF_CONFIGURE="[^"]*"' Dockerfile | tr ' ' '\n' | sort | tee -a "$GITHUB_STEP_SUMMARY"
+          if grep -qi dvdcss Dockerfile; then echo "libdvdcss is still in the build" >&2; exit 1; fi
+
+  build:
+    name: Build FFmpeg (win64)
+    needs: recipe
+    # The full build takes hours: run it when started by hand, not on every pull request.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    outputs:
+      name: ${{ steps.collect.outputs.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepare FFmpeg-Builds
+        run: |
+          source build/native/ffmpeg/pins.env
+          git clone --quiet "$FFBUILDS_REPO" ffbuilds
+          git -C ffbuilds checkout --quiet "$FFBUILDS_COMMIT"
+          bash build/native/ffmpeg/prepare.sh ffbuilds
+      - name: Free disk space
+        run: ffbuilds/util/free_disk_space.sh
+      - name: Build the image with all libraries
+        run: |
+          source build/native/ffmpeg/pins.env
+          cd ffbuilds
+          QUICKBUILD=1 ./makeimage.sh "$TARGET" "$VARIANT" "$FFMPEG_ADDIN"
+      - name: Build FFmpeg
+        run: |
+          source build/native/ffmpeg/pins.env
+          cd ffbuilds
+          ./build.sh "$TARGET" "$VARIANT" "$FFMPEG_ADDIN"
+      - name: Collect
+        id: collect
+        run: |
+          source build/native/ffmpeg/pins.env
+          NAME="moviehouse-ffmpeg-$FFMPEG_ADDIN-${FFMPEG_COMMIT:0:10}-$TARGET-$VARIANT"
+          mkdir out
+          cp ffbuilds/artifacts/*.zip "out/$NAME.zip"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+      - name: Check for libdvdcss
+        run: python3 scripts/check_no_dvdcss.py out/*.zip
+      - name: Pack the complete source
+        run: bash build/native/ffmpeg/make-source-bundle.sh ffbuilds . "out/${{ steps.collect.outputs.name }}-source.tar"
+      - name: Checksums
+        run: cd out && sha256sum * | tee SHA256SUMS | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ffmpeg-win64
+          path: out/
+          retention-days: 30
+
+  verify:
+    name: Verify on Windows
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: ffmpeg-win64
+          path: out
+      - name: Unpack
+        shell: pwsh
+        run: Expand-Archive "out/${{ needs.build.outputs.name }}.zip" -DestinationPath ffmpeg
+      - name: Run ffmpeg
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem ffmpeg -Recurse -Filter ffmpeg.exe).FullName
+          & $exe -hide_banner -version
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          "FFMPEG_EXE=$exe" >> $env:GITHUB_ENV
+      - name: Format coverage
+        shell: pwsh
+        run: |
+          python scripts/format_coverage.py $env:FFMPEG_EXE coverage.md
+          if ($LASTEXITCODE -ne 0) { Get-Content coverage.md >> $env:GITHUB_STEP_SUMMARY; exit 1 }
+          Get-Content coverage.md >> $env:GITHUB_STEP_SUMMARY
+      - name: Check for libdvdcss
+        run: python scripts/check_no_dvdcss.py ffmpeg
+
+  publish:
+    name: Publish release
+    needs: [build, verify]
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: ffmpeg-win64
+          path: out
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ needs.build.outputs.name }}
+        run: |
+          source build/native/ffmpeg/pins.env
+          TAG="native/$NAME-r${{ github.run_number }}"
+          cat > notes.md <<EOF
+          FFmpeg for Movie House, built by [run ${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
+
+          - FFmpeg \`$FFMPEG_COMMIT\` (release/$FFMPEG_ADDIN), recipe FFmpeg-Builds \`$FFBUILDS_COMMIT\`
+          - No libdvdcss: unencrypted DVD and Blu-ray only. Libraries: see docs/build/native-builds.md.
+          - \`$NAME-source.tar\` is the complete corresponding source (GPL-3.0).
+
+          Not an app release: the app downloads this by URL and SHA-256 from third_party/versions.json.
+          EOF
+          gh release create "$TAG" --target "${{ github.sha }}" --title "Native: $NAME" --notes-file notes.md --latest=false out/*
