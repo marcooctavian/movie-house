@@ -1,0 +1,16 @@
+{
+  "$schema": "./goal.schema.json",
+  "id": "convert-audio",
+  "order": 10,
+  "name": "Convert audio",
+  "description": "Turns the sound into MP3, AAC, FLAC, Opus or WAV.",
+  "kind": "convertAudio",
+  "container": "mp3",
+  "audio": {
+    "codec": "mp3",
+    "maxChannels": 2,
+    "copyCodecs": [],
+    "tracks": "main"
+  },
+  "subtitles": "none"
+}

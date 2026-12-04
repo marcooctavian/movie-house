@@ -1,0 +1,29 @@
+{
+  "$schema": "./goal.schema.json",
+  "id": "email",
+  "order": 5,
+  "name": "Send by email",
+  "description": "Fits the 25 MB attachment limit of most email services.",
+  "suffix": "email",
+  "kind": "video",
+  "container": "mp4",
+  "video": {
+    "codecs": [
+      "h264"
+    ],
+    "maxLongEdge": 1920,
+    "maxShortEdge": 1080,
+    "maxFrameRate": 60,
+    "targetSizeMB": 25,
+    "hdr": "toSdr",
+    "preferHardware": false
+  },
+  "audio": {
+    "codec": "aac",
+    "bitrateKbps": 128,
+    "maxChannels": 2,
+    "copyCodecs": [],
+    "tracks": "main"
+  },
+  "subtitles": "none"
+}

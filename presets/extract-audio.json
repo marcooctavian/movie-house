@@ -1,0 +1,17 @@
+{
+  "$schema": "./goal.schema.json",
+  "id": "extract-audio",
+  "order": 9,
+  "name": "Extract the audio",
+  "description": "Saves the sound track as it is, without re-encoding.",
+  "kind": "extractAudio",
+  "container": "auto",
+  "audio": {
+    "codec": "copy",
+    "copyCodecs": [
+      "*"
+    ],
+    "tracks": "main"
+  },
+  "subtitles": "none"
+}

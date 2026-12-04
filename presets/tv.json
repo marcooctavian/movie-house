@@ -1,0 +1,34 @@
+{
+  "$schema": "./goal.schema.json",
+  "id": "tv",
+  "order": 3,
+  "name": "Play on my TV",
+  "description": "Full quality for smart TVs and streaming sticks, HDR kept.",
+  "suffix": "TV",
+  "kind": "video",
+  "container": "mp4",
+  "video": {
+    "codecs": [
+      "hevc",
+      "h264"
+    ],
+    "maxLongEdge": 3840,
+    "maxShortEdge": 2160,
+    "maxFrameRate": 60,
+    "quality": "high",
+    "hdr": "keep",
+    "preferHardware": true
+  },
+  "audio": {
+    "codec": "aac",
+    "bitrateKbps": 384,
+    "maxChannels": 6,
+    "copyCodecs": [
+      "aac",
+      "ac3",
+      "eac3"
+    ],
+    "tracks": "all"
+  },
+  "subtitles": "keepText"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "./goal.schema.json",
+  "id": "remux",
+  "order": 8,
+  "name": "Keep as is, new container",
+  "description": "Same video and sound, nothing re-encoded. Takes seconds.",
+  "suffix": "copy",
+  "kind": "remux",
+  "container": "auto",
+  "subtitles": "keepAll"
+}
