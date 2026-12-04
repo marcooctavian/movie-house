@@ -1,8 +1,8 @@
 # Third-party notices
 
-Reel is licensed under the GNU General Public License, version 3 or (at your option) any later version. See `LICENSE`.
+Movie House is licensed under the GNU General Public License, version 3 or (at your option) any later version. See `LICENSE`.
 
-Reel bundles the third-party software below. Each component keeps its own licence. Because Reel's FFmpeg and libmpv
+Movie House bundles the third-party software below. Each component keeps its own licence. Because Movie House's FFmpeg and libmpv
 builds include GPL components (x264, x265 and others), the combined program is distributed under GPL-3.0-or-later.
 
 > **Status: draft (Phase 1).** This list follows the planned trimmed builds in `docs/build/native-builds.md`. When the
@@ -12,9 +12,9 @@ builds include GPL components (x264, x265 and others), the combined program is d
 
 ## Where to get the source
 
-Every binary Reel ships is built by Reel's CI from public recipes. For each release, the exact corresponding source
+Every binary Movie House ships is built by Movie House's CI from public recipes. For each release, the exact corresponding source
 (FFmpeg, mpv and every library below, plus the build recipes and patches) is published as a release asset next to the
-binaries at <https://github.com/marcooctavian/reel/releases>. Reel's own source is the repository itself.
+binaries at <https://github.com/marcooctavian/movie-house/releases>. Movie House's own source is the repository itself.
 
 ## Bundled programs and libraries
 
@@ -78,19 +78,19 @@ binaries at <https://github.com/marcooctavian/reel/releases>. Reel's own source 
 
 ## Not included
 
-- **libdvdcss** is not included and Reel cannot decrypt protected DVDs or Blu-ray discs. CI fails any build whose binaries
+- **libdvdcss** is not included and Movie House cannot decrypt protected DVDs or Blu-ray discs. CI fails any build whose binaries
   contain it.
 - **libfdk_aac** and other `--enable-nonfree` components are not included; they cannot be redistributed with GPL code.
-  Reel uses FFmpeg's own AAC encoder.
-- **HandBrake** code and preset files are not included. Reel's presets are written from scratch.
+  Movie House uses FFmpeg's own AAC encoder.
+- **HandBrake** code and preset files are not included. Movie House's presets are written from scratch.
 
 ## .NET packages
 
-The NuGet packages used by Reel (Windows App SDK, CommunityToolkit.Mvvm, Microsoft.Data.Sqlite and others) are listed with
+The NuGet packages used by Movie House (Windows App SDK, CommunityToolkit.Mvvm, Microsoft.Data.Sqlite and others) are listed with
 their licences in `licenses/nuget.md`, generated at build time.
 
 ## Codec patents
 
-Copyright licences and patents are separate questions. Some formats Reel encodes and decodes (for example H.264, HEVC and
-AAC) are covered by patents in some countries. Reel ships source-built encoders and does not include patent licences.
-This note is not legal advice; check the rules where you distribute or use Reel.
+Copyright licences and patents are separate questions. Some formats Movie House encodes and decodes (for example H.264, HEVC and
+AAC) are covered by patents in some countries. Movie House ships source-built encoders and does not include patent licences.
+This note is not legal advice; check the rules where you distribute or use Movie House.

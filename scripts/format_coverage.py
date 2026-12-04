@@ -1,9 +1,9 @@
-"""Check an FFmpeg build against the formats the Reel brief requires.
+"""Check an FFmpeg build against the formats the Movie House brief requires.
 
 Usage: python scripts/format_coverage.py <path-to-ffmpeg.exe> [output.md]
 
 Reads the build's demuxers, muxers, decoders, encoders and protocols, and writes a markdown table that marks each
-required format as present or missing. Exit code 1 if anything required is missing, so CI can run it against Reel's
+required format as present or missing. Exit code 1 if anything required is missing, so CI can run it against Movie House's
 own FFmpeg build.
 """
 import re

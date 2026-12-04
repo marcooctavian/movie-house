@@ -1,13 +1,13 @@
-# Reel architecture proposal
+# Movie House architecture proposal
 
 > Phase 1 deliverable, for review. Facts were checked on 3 Dec 2026 against the sources listed at the end.
 > Anything marked **(spike)** is decided by a Phase 1 technical spike before Phase 2 depends on it.
 
 ## In one paragraph
 
-Reel is a .NET 10 solution with a UI-free **Core** library that owns probing, presets, the job queue and the
+Movie House is a .NET 10 solution with a UI-free **Core** library that owns probing, presets, the job queue and the
 encode pipeline. The Windows app is a thin **WinUI 3** shell on top of it. Conversion runs **`ffmpeg.exe` as
-a child process**, so an FFmpeg crash never takes Reel down. Playback embeds **libmpv** through its render API,
+a child process**, so an FFmpeg crash never takes Movie House down. Playback embeds **libmpv** through its render API,
 drawing into a WinUI `SwapChainPanel`. Jobs live in **SQLite**, so the queue survives crashes and restarts. A
 macOS or Linux front end could reuse Core and the FFmpeg layer unchanged.
 
@@ -15,13 +15,13 @@ macOS or Linux front end could reuse Core and the FFmpeg layer unchanged.
 
 ```mermaid
 flowchart TB
-  subgraph App["Reel.App (WinUI 3, net10.0-windows)"]
+  subgraph App["MovieHouse.App (WinUI 3, net10.0-windows)"]
     Views["Views: Home, Queue, Player, Advanced, Settings"]
     VMs["ViewModels (CommunityToolkit.Mvvm)"]
     Win["Windows integration: taskbar progress, jump lists, notifications, single instance"]
   end
-  Shell["Reel.Shell (C++ COM DLL): Explorer 'Convert with Reel' (IExplorerCommand)"]
-  subgraph Core["Reel.Core (net10.0, no Windows APIs)"]
+  Shell["MovieHouse.Shell (C++ COM DLL): Explorer 'Convert with Movie House' (IExplorerCommand)"]
+  subgraph Core["MovieHouse.Core (net10.0, no Windows APIs)"]
     Probe["Probe: MediaInfo model"]
     Presets["Presets: goals → EncodePlan"]
     Queue["JobQueue + scheduler"]
@@ -29,9 +29,9 @@ flowchart TB
     Store["IJobStore"]
     PlayAbs["IPlayer abstraction"]
   end
-  FF["Reel.Media.FFmpeg: process runner, -progress parser, hardware detection"]
-  Mpv["Reel.Playback.Mpv: libmpv P/Invoke, D3D11 render context"]
-  Sql["Reel.Storage.Sqlite"]
+  FF["MovieHouse.Media.FFmpeg: process runner, -progress parser, hardware detection"]
+  Mpv["MovieHouse.Playback.Mpv: libmpv P/Invoke, D3D11 render context"]
+  Sql["MovieHouse.Storage.Sqlite"]
   Bins["Bundled: ffmpeg.exe, ffprobe.exe, libmpv-2.dll"]
   VMs --> Core
   Views --> VMs
@@ -46,18 +46,18 @@ flowchart TB
 
 | Project | Target | Holds | Depends on |
 | --- | --- | --- | --- |
-| `Reel.Core` | `net10.0` | Domain model (`MediaInfo`, `Goal`, `EncodePlan`, `Job`), preset resolver, job queue and scheduler, estimator, interfaces (`IProbe`, `IEncoder`, `IJobStore`, `IPlayer`, `IHardwareInfo`) | nothing platform-specific |
-| `Reel.Media.FFmpeg` | `net10.0` | `ffprobe` JSON parsing, `ffmpeg` argument builder, process runner, `-progress` parser, chunked encoding, hardware encoder detection | Core |
-| `Reel.Storage.Sqlite` | `net10.0` | `IJobStore` on Microsoft.Data.Sqlite, migrations | Core |
-| `Reel.Playback.Mpv` | `net10.0-windows` | libmpv P/Invoke, D3D11 render context, property observers (time, tracks, chapters) | Core |
-| `Reel.App` | `net10.0-windows10.0.22621` | WinUI 3 views, view-models, navigation, Windows integration | all of the above |
-| `Reel.Shell` | C++ (MSVC) | `IExplorerCommand` COM server for the Windows 11 context menu | none; talks to the app over a named pipe |
-| `Reel.Core.Tests` | `net10.0` | Unit tests: preset resolution, argument building, progress parsing, queue state machine | Core, FFmpeg |
-| `Reel.Media.Tests` | `net10.0` | Fixture-suite integration tests: every format probes, plays (headless mpv) and converts | all non-UI |
-| `Reel.App.UITests` | `net10.0-windows` | WinAppDriver/FlaUI smoke tests, accessibility scans | App |
+| `MovieHouse.Core` | `net10.0` | Domain model (`MediaInfo`, `Goal`, `EncodePlan`, `Job`), preset resolver, job queue and scheduler, estimator, interfaces (`IProbe`, `IEncoder`, `IJobStore`, `IPlayer`, `IHardwareInfo`) | nothing platform-specific |
+| `MovieHouse.Media.FFmpeg` | `net10.0` | `ffprobe` JSON parsing, `ffmpeg` argument builder, process runner, `-progress` parser, chunked encoding, hardware encoder detection | Core |
+| `MovieHouse.Storage.Sqlite` | `net10.0` | `IJobStore` on Microsoft.Data.Sqlite, migrations | Core |
+| `MovieHouse.Playback.Mpv` | `net10.0-windows` | libmpv P/Invoke, D3D11 render context, property observers (time, tracks, chapters) | Core |
+| `MovieHouse.App` | `net10.0-windows10.0.22621` | WinUI 3 views, view-models, navigation, Windows integration | all of the above |
+| `MovieHouse.Shell` | C++ (MSVC) | `IExplorerCommand` COM server for the Windows 11 context menu | none; talks to the app over a named pipe |
+| `MovieHouse.Core.Tests` | `net10.0` | Unit tests: preset resolution, argument building, progress parsing, queue state machine | Core, FFmpeg |
+| `MovieHouse.Media.Tests` | `net10.0` | Fixture-suite integration tests: every format probes, plays (headless mpv) and converts | all non-UI |
+| `MovieHouse.App.UITests` | `net10.0-windows` | WinAppDriver/FlaUI smoke tests, accessibility scans | App |
 
-**Rule:** only `Reel.App`, `Reel.Playback.Mpv` and `Reel.Shell` may reference Windows APIs. An analyzer in CI fails the
-build if `Reel.Core` or `Reel.Media.FFmpeg` references `Windows.*` or `Microsoft.UI.*`.
+**Rule:** only `MovieHouse.App`, `MovieHouse.Playback.Mpv` and `MovieHouse.Shell` may reference Windows APIs. An analyzer in CI fails the
+build if `MovieHouse.Core` or `MovieHouse.Media.FFmpeg` references `Windows.*` or `Microsoft.UI.*`.
 
 ## Technology choices
 
@@ -76,11 +76,11 @@ build if `Reel.Core` or `Reel.Media.FFmpeg` references `Windows.*` or `Microsoft
 
 libmpv and LibVLC both read everything FFmpeg can demux. libmpv wins on what users see: libplacebo-based HDR
 tone mapping, exact ASS subtitle styling, PGS and VobSub, and frame-exact seeking. It is also scriptable through
-properties, which keeps `Reel.Playback.Mpv` small.
+properties, which keeps `MovieHouse.Playback.Mpv` small.
 
-The risk is embedding. The D3D11 render backend is weeks old, and no maintained WinUI 3 project uses it yet. Reel
+The risk is embedding. The D3D11 render backend is weeks old, and no maintained WinUI 3 project uses it yet. Movie House
 passes its own `ID3D11Device` to mpv, gets frames rendered into a texture it owns, and presents that texture
-through a swap chain bound to a `SwapChainPanel`. That is how WinUI expects custom rendering to work, so Reel controls
+through a swap chain bound to a `SwapChainPanel`. That is how WinUI expects custom rendering to work, so Movie House controls
 composition, overlays and resizing.
 
 **Spike pass criteria:** a 4K HEVC HDR10 file shows its first frame in under 1 s inside a WinUI 3 window, with
@@ -119,7 +119,7 @@ sequenceDiagram
 A **goal** (e.g. *Make it smaller*) is a JSON document of intent: target device class, size/quality level, HDR
 policy, audio policy, container. The resolver is a pure function `Resolve(MediaInfo, Goal, HardwareInfo) →
 EncodePlan`, and `EncodePlan → ffmpeg arguments` is a second pure function. Both are tested with table-driven unit
-tests; no FFmpeg is needed. Reel's presets are written from scratch; HandBrake's preset files are never copied (they
+tests; no FFmpeg is needed. Movie House's presets are written from scratch; HandBrake's preset files are never copied (they
 are GPL-2.0).
 
 The ten MVP goals: Make it smaller · Play on my phone · Play on my TV · Share on Discord (10 MB) · Send by email
@@ -129,7 +129,7 @@ Convert audio (MP3/AAC/FLAC). *Make a GIF* and *Edit-friendly* (ProRes / DNxHR) 
 ### Hardware encoder detection
 
 `ffmpeg -encoders` only says what was compiled in; NVENC loads the driver only when an encode starts. So at first
-start, and whenever the GPU driver version changes, Reel runs a **1-second test encode** of a generated test pattern
+start, and whenever the GPU driver version changes, Movie House runs a **1-second test encode** of a generated test pattern
 (`-f lavfi -i testsrc2`) through each candidate encoder: `h264/hevc/av1_nvenc`, `h264/hevc/av1_qsv`,
 `h264/hevc/av1_amf`. The results are cached per driver version. A failure falls back to the software encoder, and
 the UI says so in plain words.
@@ -137,12 +137,12 @@ the UI says so in plain words.
 ### Progress, ETA and pause
 
 - **Progress** comes from `-progress pipe:1 -nostats`: `out_time_us` against the duration, plus `speed` and
-  `total_size`. (`out_time_ms` is really microseconds as well; Reel reads `out_time_us`.)
+  `total_size`. (`out_time_ms` is really microseconds as well; Movie House reads `out_time_us`.)
 - **ETA** = remaining media time ÷ exponentially smoothed `speed`. It is hidden until 3 % progress or 5 s, then
   shown as "about".
 - **Pause** has two layers:
   1. *Instant pause*: freeze the process. On Windows 11 this uses `NtChangeProcessState`, which resumes the process
-     by itself if Reel dies, so a frozen `ffmpeg.exe` can never be left behind. It is undocumented, so it sits behind
+     by itself if Movie House dies, so a frozen `ffmpeg.exe` can never be left behind. It is undocumented, so it sits behind
      an interface with a fallback.
   2. *Durable pause, crash recovery and resume after restart*: **chunked encoding**. Video is encoded in chunks of
      about 60 s, cut at source keyframes. Each finished chunk is recorded in SQLite. After a crash, the job restarts
@@ -154,7 +154,7 @@ the UI says so in plain words.
 ### Never touch the original
 
 The output path is always different from the input path; the plan builder enforces this and the tests assert it. FFmpeg
-writes to `name.reel-partial.<ext>` in the destination folder, and the file is renamed only when the job succeeds.
+writes to `name.moviehouse-partial.<ext>` in the destination folder, and the file is renamed only when the job succeeds.
 Partial files are cleaned up on cancel and at start-up.
 
 ### Job states
@@ -180,7 +180,7 @@ stateDiagram-v2
 
 ## Bundled binaries and licensing
 
-> **Updated by D-012:** both prebuilt builds below contain libdvdcss, so Reel builds its own FFmpeg and libmpv from the
+> **Updated by D-012:** both prebuilt builds below contain libdvdcss, so Movie House builds its own FFmpeg and libmpv from the
 > same recipes without it (`docs/build/native-builds.md`). The licence decision (GPL-3.0-or-later, D-004) is unchanged.
 
 What was available when the licence was chosen:
@@ -193,11 +193,11 @@ What was available when the licence was chosen:
 
 **Finding that affects the licence decision:** there is no prebuilt LGPL libmpv for Windows. mpv is GPLv2+ by
 default; an LGPL libmpv needs mpv built with `-Dgpl=false` *and* linked against an LGPL FFmpeg. libmpv is loaded
-in-process, so with the available GPL build Reel itself must be GPL-compatible.
+in-process, so with the available GPL build Movie House itself must be GPL-compatible.
 
 - **Option A (GPL-3.0-or-later, chosen):** GPL libmpv and GPL FFmpeg. Best encoders everywhere. (A custom build
   pipeline turned out to be needed anyway, for D-012.)
-- **Option B (MIT):** Reel must build and maintain its own LGPL libmpv + LGPL FFmpeg in CI (several hours per
+- **Option B (MIT):** Movie House must build and maintain its own LGPL libmpv + LGPL FFmpeg in CI (several hours per
   build, a new maintenance burden), and loses x264/x265.
 
 Option A is now clearly cheaper as well as better. Details and per-library obligations go into
@@ -223,9 +223,9 @@ small freely-licensed real-world samples are downloaded and checksum-pinned. The
 
 ```
 /src
-  Reel.Core/  Reel.Media.FFmpeg/  Reel.Storage.Sqlite/  Reel.Playback.Mpv/  Reel.App/  Reel.Shell/
+  MovieHouse.Core/  MovieHouse.Media.FFmpeg/  MovieHouse.Storage.Sqlite/  MovieHouse.Playback.Mpv/  MovieHouse.App/  MovieHouse.Shell/
 /tests
-  Reel.Core.Tests/  Reel.Media.Tests/  Reel.App.UITests/  fixtures/generate.ps1
+  MovieHouse.Core.Tests/  MovieHouse.Media.Tests/  MovieHouse.App.UITests/  fixtures/generate.ps1
 /presets        goal JSON files
 /third_party    pinned versions, checksums and download scripts for ffmpeg and libmpv
 /docs           brief, decisions, architecture, research

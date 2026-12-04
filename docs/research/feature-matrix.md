@@ -1,4 +1,4 @@
-# Feature matrix: HandBrake + Any Video Converter Ultimate + Screenbox → Reel
+# Feature matrix: HandBrake + Any Video Converter Ultimate + Screenbox → Movie House
 
 > Phase 1 deliverable. Researched 3 Dec 2026 from each product's own documentation, release notes and source code.
 > The full per-product inventories, with a source URL on every row, are in [`sources/`](sources/):
@@ -9,7 +9,7 @@
 Screenbox **0.25.1** (3 Dec 2026).
 
 **Columns.** **HB** = HandBrake, **AVC** = Any Video Converter Ultimate, **SB** = Screenbox: ● has it, ◐ partial or
-claim only (see note), blank = absent. **Reel** = the phase Reel ships it in: **MVP** (Phase 2), **v1** (Phase 3),
+claim only (see note), blank = absent. **Movie House** = the phase Movie House ships it in: **MVP** (Phase 2), **v1** (Phase 3),
 **Later** (Phase 4), **No** = deliberately not built (reason in the note).
 
 ## MVP scope (narrowed 3 Dec 2026)
@@ -25,7 +25,7 @@ audio.
 
 ## Totals
 
-| Reel phase | Features |
+| Movie House phase | Features |
 | --- | --- |
 | MVP | 66 |
 | v1 | 110 |
@@ -35,9 +35,9 @@ audio.
 
 ## 1. Input and sources
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
-| Open any file FFmpeg can demux (MKV, MP4, MOV, AVI, WebM, FLV, TS/M2TS, WMV, MPEG-PS, 3GP, OGG…) | ● | ● | ● | MVP | SB uses LibVLC; Reel uses FFmpeg for both play and convert |
+| Open any file FFmpeg can demux (MKV, MP4, MOV, AVI, WebM, FLV, TS/M2TS, WMV, MPEG-PS, 3GP, OGG…) | ● | ● | ● | MVP | SB uses LibVLC; Movie House uses FFmpeg for both play and convert |
 | Professional source codecs (ProRes, DNxHR, CineForm, XAVC, XDCAM) | ● | ◐ |  | v1 | Comes with FFmpeg; fixture-tested |
 | Image sequences as input |  |  |  | v1 | Brief requirement; none of the three exposes it |
 | Audio-only input (MP3, FLAC, WAV, AAC, OGG, Opus, APE, WMA…) | ● | ● | ● | MVP | |
@@ -47,24 +47,24 @@ audio.
 | Recursive folder scan, with file-type exclusions | ● |  |  | v1 | |
 | Open URL / network stream for playback |  |  | ● | v1 | |
 | Title selection for multi-title sources (main feature detection) | ● | ● |  | v1 | With DVD/Blu-ray |
-| Encode a range: chapters, seconds or frames | ● | ● |  | v1 | Reel exposes this as *Trim* |
+| Encode a range: chapters, seconds or frames | ● | ● |  | v1 | Movie House exposes this as *Trim* |
 | Hardware decoding (NVDEC, QSV, AMF/D3D11VA) | ● |  | ● | MVP | Used for both playback and conversion |
 
 ## 2. DVD and Blu-ray
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Unencrypted DVD: disc, VIDEO_TS folder, ISO | ● | ◐ |  | v1 | AVC documents disc only |
 | Unencrypted Blu-ray: disc, BDMV folder, ISO | ● |  |  | v1 | libbluray |
 | Angle selection | ● |  |  | v1 | |
 | Skip duplicate titles / filter short titles | ● | ● |  | v1 | |
 | Audio CD import |  | ● |  | Later | |
-| Copy-protection or region-code removal |  | ◐ |  | No | AVC's DVD page claims "break DVD region codes". Reel never circumvents protection (brief) |
+| Copy-protection or region-code removal |  | ◐ |  | No | AVC's DVD page claims "break DVD region codes". Movie House never circumvents protection (brief) |
 | Burn to DVD with menu templates (authoring) |  | ● |  | Later | Brief: Phase 4 |
 
 ## 3. Output containers
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | MP4 (with fast start) | ● | ● |  | MVP | Fast start always on |
 | MKV | ● | ● |  | MVP | |
@@ -77,7 +77,7 @@ audio.
 
 ## 4. Video encoders
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | H.264 software (x264) | ● | ● |  | MVP | Needs a GPL build (D-004) |
 | H.265/HEVC software (x265, 8/10/12-bit) | ● | ● |  | MVP | Needs a GPL build (D-004) |
@@ -92,24 +92,24 @@ audio.
 
 ## 5. Hardware encoding
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | NVIDIA NVENC: H.264, HEVC, AV1 | ● | ◐ |  | MVP | AVC claims "GPU acceleration" without naming vendors |
 | Intel Quick Sync: H.264, HEVC, AV1 | ● | ◐ |  | MVP | |
 | AMD AMF/VCN: H.264, HEVC, AV1 | ● | ◐ |  | MVP | |
-| Automatic detection, used by default | ◐ | ◐ |  | MVP | HB greys out unavailable presets; Reel test-encodes and picks for you |
-| Plain-words fallback to software when hardware fails |  |  |  | MVP | Reel-specific (trust) |
+| Automatic detection, used by default | ◐ | ◐ |  | MVP | HB greys out unavailable presets; Movie House test-encodes and picks for you |
+| Plain-words fallback to software when hardware fails |  |  |  | MVP | Movie House-specific (trust) |
 | Hardware encoder multi-pass / advanced options | ● |  |  | v1 | In Advanced |
 | Media Foundation encoders (Windows on ARM) | ● |  |  | Later | ARM64 build |
 | Parallel encodes | ● | ◐ |  | v1 | AVC: parallel downloads only |
 
 ## 6. Quality and rate control
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Constant quality (RF / CRF / CQ) | ● | ● |  | MVP | Shown as the 5-step Size ↔ Quality control |
 | Average bitrate | ● | ● |  | v1 | Advanced |
-| Target file size | ◐ | ● |  | MVP | HB via bitrate; Reel computes it (*Share on Discord*) |
+| Target file size | ◐ | ● |  | MVP | HB via bitrate; Movie House computes it (*Share on Discord*) |
 | Multi-pass, turbo first pass | ● | ● |  | v1 | |
 | Encoder speed presets, tunes, profiles, levels | ● |  |  | v1 | Advanced |
 | Custom encoder option string | ● |  |  | v1 | Advanced |
@@ -119,7 +119,7 @@ audio.
 
 ## 7. HDR and colour
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | HDR10 static metadata passthrough | ● |  |  | v1 | |
 | HDR10+ and Dolby Vision passthrough | ● |  |  | v1 | |
@@ -129,7 +129,7 @@ audio.
 
 ## 8. Filters and picture
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Automatic black-bar crop | ● |  |  | v1 | |
 | Custom crop | ● | ● |  | v1 | |
@@ -149,7 +149,7 @@ audio.
 
 ## 9. Audio when converting
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Encoders: AAC, MP3, Opus, Vorbis | ● | ● |  | MVP | FFmpeg's own AAC (no `libfdk_aac`, non-free) |
 | Encoders: FLAC, ALAC, WAV/PCM | ● | ● |  | MVP | |
@@ -165,7 +165,7 @@ audio.
 
 ## 10. Subtitles when converting
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Keep subtitle tracks (soft): SRT, ASS, PGS, VobSub, CC | ● | ● |  | MVP | Per container limits handled automatically |
 | Burn in one track (keeps ASS styling) | ● | ● |  | v1 | |
@@ -177,7 +177,7 @@ audio.
 
 ## 11. Chapters and metadata
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Keep chapter markers | ● |  |  | MVP | |
 | Rename chapters; import/export CSV | ● |  |  | v1 | |
@@ -186,20 +186,20 @@ audio.
 
 ## 12. Presets and goals
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
-| One-click goals in plain words (*smaller, phone, TV, Discord, audio, GIF*) |  | ◐ |  | MVP | AVC has per-tool screens; Reel's goals are its own design. *Make a GIF* arrives in v1 |
+| One-click goals in plain words (*smaller, phone, TV, Discord, audio, GIF*) |  | ◐ |  | MVP | AVC has per-tool screens; Movie House's goals are its own design. *Make a GIF* arrives in v1 |
 | Device presets (Apple, Android, TV, consoles, Chromecast, Roku…) | ● | ● |  | MVP | Inside the *phone* and *TV* goals; no separate device list at MVP |
 | Social/web presets (Discord 10 MB, YouTube upload) | ● | ◐ |  | MVP | |
 | Professional presets (ProRes, DNxHR, FFV1 preservation) | ● |  |  | v1 | *Edit-friendly*, *Archive* goals |
 | Save custom presets; favourites | ● | ● |  | v1 | Favourites pinned on Home |
-| Set a default preset | ● |  |  | v1 | Reel remembers the last goal per file type |
-| Import/export presets (JSON) | ● |  |  | v1 | Reel's own schema; HB files never copied |
+| Set a default preset | ● |  |  | v1 | Movie House remembers the last goal per file type |
+| Import/export presets (JSON) | ● |  |  | v1 | Movie House's own schema; HB files never copied |
 | Remember last settings | ◐ | ● |  | MVP | |
 
 ## 13. Queue and jobs
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Queue with progress per job | ● | ● |  | MVP | |
 | Pause / resume | ● |  |  | MVP | Instant freeze plus chunk-level durability (D-005) |
@@ -216,24 +216,24 @@ audio.
 | History of finished jobs | ◐ | ● |  | MVP | Recent list on Home |
 | Auto-open output folder | ◐ | ● |  | MVP | *Show in folder* on the Done card instead |
 | Output naming with placeholders; batch rename patterns | ● | ◐ |  | v1 | |
-| Output next to the source; never overwrite | ◐ |  |  | MVP | Reel rule D-006 |
+| Output next to the source; never overwrite | ◐ |  |  | MVP | Movie House rule D-006 |
 
 ## 14. Preview, trust and compare
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Still previews of the output | ● |  |  | v1 | |
 | Live preview: encode a short clip with current settings | ● | ◐ |  | v1 | 10-second preview |
-| Size estimate before encoding |  |  |  | MVP | Reel-specific; from sample encodes |
-| Honest ETA |  |  |  | MVP | Reel-specific |
+| Size estimate before encoding |  |  |  | MVP | Movie House-specific; from sample encodes |
+| Honest ETA |  |  |  | MVP | Movie House-specific |
 | Side-by-side quality compare |  |  |  | v1 | Brief |
 | Play while converting (*Watch so far*) |  |  |  | v1 | Brief |
 | Activity log; per-job log | ● |  |  | MVP | *Details* on the job card |
-| Show / copy the FFmpeg command |  |  |  | v1 | Reel-specific |
+| Show / copy the FFmpeg command |  |  |  | v1 | Movie House-specific |
 
 ## 15. Editing tools
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Trim (timeline, split, markers, waveform) | ◐ | ● |  | v1 | HB: range only |
 | Lossless (keyframe) trim | | ● |  | v1 | |
@@ -248,7 +248,7 @@ audio.
 
 ## 16. Downloader
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Download from sites where the terms allow it |  | ● |  | Later | Brief: only permitted sources; AVC claims "1000+ sites" |
 | Playlist download, quality choice, subtitles |  | ● |  | Later | Same limit |
@@ -259,7 +259,7 @@ audio.
 
 ## 17. Screen recording
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Record full screen, window or region |  | ● |  | Later | Brief: Phase 4 |
 | Game capture (DirectX/OpenGL) |  | ◐ |  | Later | |
@@ -268,7 +268,7 @@ audio.
 
 ## 18. Local AI tools
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | AI upscaling / enhancement (local model) |  | ● |  | Later | Real-ESRGAN (brief) |
 | AI denoise |  | ● |  | Later | |
@@ -279,7 +279,7 @@ audio.
 
 ## 19. Player: playback
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Plays within 1 s of opening |  |  | ◐ | MVP | Brief requirement |
 | Play / pause, seek, volume | ◐ | ◐ | ● | MVP | HB/AVC only have preview players |
@@ -302,7 +302,7 @@ audio.
 
 ## 20. Player: tracks, subtitles, chapters
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Audio track selection | | | ● | MVP | |
 | Video track selection | | | ● | v1 | |
@@ -316,7 +316,7 @@ audio.
 
 ## 21. Player: window, gestures, keys
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Full screen (F, F11, double-click; Esc exits) | | | ● | MVP | |
 | Picture-in-picture (always-on-top compact window) | | | ● | v1 | Brief |
@@ -337,13 +337,13 @@ audio.
 
 ## 22. Library, playlists, network, casting
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Recent files on Home | | ● | ● | MVP | |
 | Play queue (reorder, drag) | | | ● | v1 | |
 | Playlists, M3U8 import/export | | | ● | Later | |
 | Enqueue the rest of the folder | | | ● | v1 | |
-| Music and video library with indexing | | | ● | No | Reel is a player-converter, not a library manager |
+| Music and video library with indexing | | | ● | No | Movie House is a player-converter, not a library manager |
 | App-wide search | | | ● | Later | Search recent and history only |
 | DLNA / UPnP media servers | | | ● | Later | Brief: network browsing |
 | SMB network shares | | | | Later | Brief: network shares |
@@ -351,7 +351,7 @@ audio.
 
 ## 23. App, platform, accessibility
 
-| Feature | HB | AVC | SB | Reel | Note |
+| Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
 | Fluent design, Mica | | | ● | MVP | |
 | Light / dark / system theme | ● | ● | ● | MVP | |
@@ -360,27 +360,27 @@ audio.
 | High contrast; text scaling to 200 % | | | ● | MVP | |
 | Full keyboard navigation, access keys | | | ● | MVP | |
 | Localised UI; right-to-left layouts | ● | ● | ● | v1 | English at MVP; resource files from day one |
-| Explorer right-click "Convert with Reel" | | | ◐ | v1 | SB has "Open with" only |
+| Explorer right-click "Convert with Movie House" | | | ◐ | v1 | SB has "Open with" only |
 | File-type associations | | | ● | v1 | |
 | Single instance / multiple instances setting | | | ● | MVP | Single instance |
 | Native notifications on completion | ● | | ● | MVP | |
 | Taskbar progress and jump lists | | | | v1 | |
 | Auto-update check | ● | | ● | v1 | Opt-in |
 | Portable mode | ● | | | v1 | Portable zip (D-007) |
-| Command-line interface | ● | | | Later | `reel convert --goal smaller file.mkv` |
+| Command-line interface | ● | | | Later | `moviehouse convert --goal smaller file.mkv` |
 | JSON progress output for scripts | ● | | | Later | |
 | Watch folders | | | | Later | None of the three has it |
 | Windows on ARM64 build | ◐ | | ● | Later | |
 | Xbox | | | ● | No | WinUI 3 does not run on Xbox |
 | macOS / Linux front end | ● | ◐ | | No | Not planned; Core is kept portable so it stays possible |
-| Telemetry | | | ● | No | Reel collects nothing (D-009) |
+| Telemetry | | | ● | No | Movie House collects nothing (D-009) |
 
-## What Reel takes from each
+## What Movie House takes from each
 
 - **HandBrake:** encoding depth (rate control, filters, HDR metadata, track rules), crash-isolated queue, live preview.
-  Reel hides all of it one click deep.
+  Movie House hides all of it one click deep.
 - **Any Video Converter Ultimate:** task-first tools (compress, trim, merge, GIF, extract audio), target-size compression,
-  remuxing, the later-phase AI and recording ideas. Reel leaves out the downloader's evasion features and cloud AI credits.
+  remuxing, the later-phase AI and recording ideas. Movie House leaves out the downloader's evasion features and cloud AI credits.
 - **Screenbox:** the player: Fluent look, YouTube-style keys, gestures, PiP, frame capture, resume, accessibility.
-- **Reel's own additions:** size estimate before encoding, honest ETA, never-overwrite rule, the FFmpeg command shown,
+- **Movie House's own additions:** size estimate before encoding, honest ETA, never-overwrite rule, the FFmpeg command shown,
   side-by-side compare, play while converting, accent from the thumbnail, taskbar drop.

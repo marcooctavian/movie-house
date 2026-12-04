@@ -1,4 +1,4 @@
-# Reel: technology fact check (verified 2026-12-03)
+# Movie House: technology fact check (verified 2026-12-03)
 
 I opened every source listed. Items marked **UNVERIFIED** or **INFERENCE** are not stated outright by a primary source.
 
@@ -103,7 +103,7 @@ I opened every source listed. Items marked **UNVERIFIED** or **INFERENCE** are n
     - no GPL libraries such as libx264
   - legal.html does not itself define `--enable-nonfree` as "unredistributable". That wording comes from FFmpeg's configure, which I did not re-check (**UNVERIFIED** here).
   - The page warns about patents and MPEG LA.
-  - Architecture note: Reel runs ffmpeg.exe as a separate process rather than linking it. legal.html does not address whether that avoids GPL obligations for the app. **Get legal advice**; at minimum, ship a GPL build's source and licence.
+  - Architecture note: Movie House runs ffmpeg.exe as a separate process rather than linking it. legal.html does not address whether that avoids GPL obligations for the app. **Get legal advice**; at minimum, ship a GPL build's source and licence.
   - https://ffmpeg.org/legal.html
 
 ## 6. libmpv licensing

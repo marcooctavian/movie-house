@@ -4,7 +4,7 @@ Each decision records the context, the choice and its consequences. Decisions th
 confirmed with the owner first.
 
 ## D-001: Repository
-- **Decision:** Local folder `C:\dev\Reel` and a public GitHub repository, both confirmed by the owner. The
+- **Decision:** Local folder `C:\dev\Movie House` and a public GitHub repository, both confirmed by the owner. The
   license is chosen in Phase 1, after checking which codec builds are bundled.
 
 ## D-002: .NET 10 instead of .NET 8 — approved by the owner, 3 Dec 2026
@@ -18,14 +18,14 @@ confirmed with the owner first.
   The D3D11 render backend shipped in mpv 0.42.0 (5 Nov 2026) and is not yet used by any maintained WinUI 3 project.
 - **Decision:** Render libmpv into a WinUI `SwapChainPanel` through the D3D11 render API. If the spike fails
   (4K HDR first frame in under 1 s, 60 fps, XAML overlays, resizing), try the OpenGL/ANGLE route, then LibVLCSharp.WinUI.
-- **Consequences:** `Reel.Playback.Mpv` sits behind `IPlayer`, so the fallback changes one project.
+- **Consequences:** `MovieHouse.Playback.Mpv` sits behind `IPlayer`, so the fallback changes one project.
 
-## D-004: Reel is licensed GPL-3.0-or-later — decided by the owner, 3 Dec 2026
+## D-004: Movie House is licensed GPL-3.0-or-later — decided by the owner, 3 Dec 2026
 - **Context:** The only prebuilt Windows libmpv (shinchiro) is GPLv3, because its FFmpeg is built with `--enable-gpl
-  --enable-version3`. libmpv is loaded in-process. An LGPL libmpv would have to be built by Reel's CI (`-Dgpl=false`
+  --enable-version3`. libmpv is loaded in-process. An LGPL libmpv would have to be built by Movie House's CI (`-Dgpl=false`
   against an LGPL FFmpeg), and x264/x265 would be lost.
 - **Decision:** GPL-3.0-or-later (option A). Bundle the shinchiro libmpv and a GPL FFmpeg build as published.
-- **Consequences:** x264 and x265 ship. Anyone who reuses Reel's code must use it under GPL too. `LICENSE`
+- **Consequences:** x264 and x265 ship. Anyone who reuses Movie House's code must use it under GPL too. `LICENSE`
   and `THIRD_PARTY_NOTICES.md` follow, with the exact source location of every bundled binary.
 
 ## D-005: Conversion runs as `ffmpeg.exe` child processes, encoded in chunks
@@ -36,7 +36,7 @@ confirmed with the owner first.
 - **Consequences:** Phase 1 spike checks for visible seams at chunk joins.
 
 ## D-006: Originals are never written
-- **Decision:** The output path must differ from the input. FFmpeg writes to `*.reel-partial.*`, renamed only on success.
+- **Decision:** The output path must differ from the input. FFmpeg writes to `*.moviehouse-partial.*`, renamed only on success.
   A test-harness guard fails any test that opens a fixture source for writing.
 
 ## D-007: Package as MSIX plus a portable zip
@@ -49,7 +49,7 @@ confirmed with the owner first.
   nightly on a self-hosted GPU runner, because GitHub-hosted runners have no GPU.
 
 ## D-009: No telemetry
-- **Decision:** Reel collects no usage data. Crash reports are written locally, and the user can choose to attach them to
+- **Decision:** Movie House collects no usage data. Crash reports are written locally, and the user can choose to attach them to
   an issue.
 
 ## D-010: Screen mockups approved
@@ -64,9 +64,9 @@ confirmed with the owner first.
   66 features remain in the MVP; 31 moved to v1 (list in `research/feature-matrix.md`, "MVP scope"). The 10 MVP
   goals no longer include *Make a GIF* or *Edit-friendly*; *Send by email (25 MB)* and *Keep as is* take their places.
 
-## D-012: Reel builds its own FFmpeg and libmpv, without libdvdcss
+## D-012: Movie House builds its own FFmpeg and libmpv, without libdvdcss
 - **Context:** Both prebuilt Windows builds (FFmpeg-Builds GPL and shinchiro libmpv) statically link libdvdcss, which
-  decrypts CSS-protected DVDs. Found on 3 Dec 2026 in their build scripts and in the binaries. Reel ships no code that
+  decrypts CSS-protected DVDs. Found on 3 Dec 2026 in their build scripts and in the binaries. Movie House ships no code that
   breaks copy protection.
 - **Decision:** Fork both public build recipes, pin them, remove libdvdcss, and build in GitHub Actions. Publish binaries
   and complete corresponding source as release assets. CI fails if any shipped binary contains `dvdcss`.
@@ -75,7 +75,7 @@ confirmed with the owner first.
   prebuilt binaries" from D-004; the GPL-3.0 licence choice is unaffected. Prebuilt binaries stay allowed for local spikes.
 
 ## D-013: Trimmed FFmpeg configuration
-- **Decision:** Keep only the external libraries Reel uses (list in `docs/build/native-builds.md`); drop about 30,
+- **Decision:** Keep only the external libraries Movie House uses (list in `docs/build/native-builds.md`); drop about 30,
   including unused encoders, plugin hosts, `ffplay` dependencies and extra network protocols.
 - **Consequences:** `scripts/format_coverage.py` guards the brief's 50 required formats in CI.
 
@@ -94,3 +94,10 @@ confirmed with the owner first.
   Create libmpv and its render context at app start, so a drop only opens the file.
 - **Consequences:** Measured warm open → first frame: 0.55 s (1080p) and 0.61 s (4K60 HDR, `fast`). App launch to
   ready window is 1.05 s before start-up optimisation; Phase 2 measures again with ReadyToRun.
+
+## D-016: The product is called Movie House
+- **Decision:** The owner named the product "Movie House" on 3 Dec 2026, replacing the working title "Reel".
+- **Consequences:** Docs, planned project names (`MovieHouse.Core`, `MovieHouse.App`, ...), the Explorer verb ("Convert
+  with Movie House"), partial-file suffix (`.moviehouse-partial`) and the GitHub repository (`marcooctavian/movie-house`)
+  use the new name. `docs/BRIEF.md` keeps the original wording. The local folder `C:\dev\Reel` and the Phase 1
+  spike code keep the old name.

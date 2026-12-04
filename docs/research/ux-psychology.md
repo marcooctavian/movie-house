@@ -1,6 +1,6 @@
-# UX psychology: why people enjoy a tool like Reel, and what we build because of it
+# UX psychology: why people enjoy a tool like Movie House, and what we build because of it
 
-> Phase 1 deliverable. Each principle states the evidence, what it means for Reel, the concrete features it
+> Phase 1 deliverable. Each principle states the evidence, what it means for Movie House, the concrete features it
 > produces, and how we test that we got it right. The phase column (MVP / v1 / later) matches
 > `feature-matrix.md`.
 >
@@ -14,14 +14,14 @@ anything** (brief). Every principle below serves that sentence, or the feeling r
 
 ## Summary
 
-| # | Principle | Reel promise | Key metric |
+| # | Principle | Movie House promise | Key metric |
 | --- | --- | --- | --- |
 | 1 | Speed is a feature (Doherty threshold) | Everything answers in under 400 ms | Launch < 1 s, probe < 400 ms, first frame < 1 s |
 | 2 | Fewer choices up front (Hick's law, progressive disclosure) | One drop zone, one smart default, six goals | First convert in 2 clicks |
 | 3 | Trust and control | Never surprise, never lose work | Size estimate within ±15 %; originals never written |
 | 4 | Progress and completion (goal gradient, peak–end) | The wait feels short; the end feels good | ETA error < 20 % after 10 % progress |
 | 5 | Aesthetic–usability effect | Calm, native, smooth | 60 fps animation; Mica; follows system theme |
-| 6 | Memory and habit | Reel learns your way | Settings and positions restored after restart |
+| 6 | Memory and habit | Movie House learns your way | Settings and positions restored after restart |
 | 7 | Defaults do most of the work (default effect) | The default is right for most people | ≥ 80 % of conversions use a goal unchanged |
 | 8 | Forgiveness (reversibility, loss aversion) | Every action can be undone or redone | No destructive action without undo |
 | 9 | Accessibility is usability | Works for everyone, every input | Keyboard-only, Narrator, high contrast, 200 % text |
@@ -37,7 +37,7 @@ falls below about 400 ms: people stay in flow instead of waiting. Nielsen's resp
 from Miller 1968): **0.1 s** feels instant, **1 s** keeps the train of thought, **10 s** is the limit of
 attention. Above 1 s you need feedback; above 10 s you need a percent-done indicator (Myers, CHI 1985).
 
-**What it means for Reel.** Speed is perceived, not only measured. Reel must *show something useful at once*
+**What it means for Movie House.** Speed is perceived, not only measured. Movie House must *show something useful at once*
 and fill in details as they arrive.
 
 **Features.**
@@ -62,7 +62,7 @@ likely choices. Progressive disclosure (Nielsen Norman Group) shows the few opti
 the rest, which cuts errors and learning time. Choice overload (Iyengar and Lepper, 2000) lowers both
 action and satisfaction when options pile up.
 
-**What it means for Reel.** The first screen asks one question: *what do you want to do?* It never asks
+**What it means for Movie House.** The first screen asks one question: *what do you want to do?* It never asks
 "which codec?". HandBrake's strength (hundreds of controls) stays, but one click deep.
 
 **Features.**
@@ -118,7 +118,7 @@ intense moment and its end. Progress bars that accelerate towards the end feel f
 | Progress starts with visible preparation steps ("Reading file", "Testing GPU") so the bar never sits at 0 % | MVP |
 | Smooth, monotonic progress with a slight ease towards the end; never jumps backwards | MVP |
 | The "Done" moment: a calm card, **"Done — saved 1.2 GB"**, before/after size, time taken, *Play result*, *Show in folder*, *Compare* | MVP |
-| Windows notification with the same summary when Reel is in the background | MVP |
+| Windows notification with the same summary when Movie House is in the background | MVP |
 | *When all done*: notify, sleep, shut down | v1 |
 | A quiet checkmark animation (≤ 400 ms), no confetti | MVP |
 
@@ -206,7 +206,7 @@ interrupted queue resumes on next start; settings changes in Advanced have *Rese
 | Feature | Principle | Phase |
 | --- | --- | --- |
 | Drag-and-drop anywhere, including onto the taskbar button | 2 | MVP / v1 |
-| Right-click **Convert with Reel** in Explorer | 1, 6 | v1 |
+| Right-click **Convert with Movie House** in Explorer | 1, 6 | v1 |
 | One-click goals (*smaller, phone, TV, Discord, audio, GIF*) | 2, 7 | MVP (GIF: v1) |
 | Batch rename patterns | 6 | v1 |
 | Notify or shut down when done | 4 | MVP (notify) / v1 (shut down) |
@@ -221,7 +221,7 @@ interrupted queue resumes on next start; settings changes in Advanced have *Rese
 - Modal dialogs during encoding; the queue never blocks the UI.
 - Spinners with no text; progress bars that go backwards; ETAs that jump.
 - Codec names as the first thing a new user sees.
-- Silent quality loss: when Reel changes resolution, HDR or audio, the summary says so in words.
+- Silent quality loss: when Movie House changes resolution, HDR or audio, the summary says so in words.
 
 ## References
 

@@ -22,7 +22,7 @@ can use. `-encoders` alone is not enough: all nine encoders are compiled in, but
 Times include starting `ffmpeg.exe`. Run one after another, the nine tests take about 14 s; **run in parallel they take
 4.5 s**.
 
-## What Reel does with this
+## What Movie House does with this
 
 - Run all candidate tests **in parallel, in the background**, on first start and whenever a GPU driver version changes.
   The UI never waits: until results arrive, goals use the software encoder and the size estimate says so.
