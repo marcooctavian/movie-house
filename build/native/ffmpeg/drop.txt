@@ -1,0 +1,51 @@
+# FFmpeg-Builds stages Movie House does not build (paths under scripts.d/). Reasons: docs/build/native-builds.md.
+# prepare.sh disables each one; FFmpeg is then configured with the matching --disable flag.
+# A path that no longer exists upstream fails the build, so renames are noticed.
+
+# Encoders Movie House does not use
+50-aom.sh
+50-rav1e.sh
+50-kvazaar.sh
+50-vvenc.sh
+50-openh264.sh
+50-xvid.sh
+50-xavs2.sh
+50-libtheora.sh
+50-twolame.sh
+
+# Scripting and plugin hosts
+50-avisynth.sh
+50-vapoursynth.sh
+50-frei0r.sh
+50-lilv
+50-rubberband.sh
+50-chromaprint.sh
+
+# Only for ffplay and device output
+50-sdl.sh
+50-openal.sh
+
+# Network protocols beyond FFmpeg's own HTTP(S), HLS and DASH; TLS comes from Windows (schannel)
+50-libzmq.sh
+50-libssh.sh
+50-librist
+50-srt.sh
+50-libcurl
+25-gmp.sh
+25-openssl.sh
+
+# Niche formats; revisit if users ask
+50-gme.sh
+50-openmpt.sh
+50-libaribb24.sh
+50-libaribcaption.sh
+50-lcevcdec.sh
+50-openapv.sh
+50-librsvg
+50-zvbi.sh
+
+# Not yet: Whisper subtitles is a Later feature
+50-whisper.sh
+
+# Non-free, never shipped (already off in the GPL variant)
+50-fdk-aac.sh

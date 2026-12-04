@@ -1,0 +1,6 @@
+# Scripts, patches and workflows run on Linux: keep Unix line endings on every checkout.
+*.sh     text eol=lf
+*.patch  text eol=lf
+*.yml    text eol=lf
+*.env    text eol=lf
+build/native/**/*.txt text eol=lf

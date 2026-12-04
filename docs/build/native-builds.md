@@ -21,17 +21,33 @@ The prebuilt binaries are still fine for throwaway spikes on a developer PC; the
 
 | | FFmpeg (`ffmpeg.exe`, `ffprobe.exe`, shared DLLs) | libmpv (`libmpv-2.dll`) |
 | --- | --- | --- |
-| Recipe | Fork of FFmpeg-Builds, pinned to a commit | Fork of mpv-winbuild-cmake, pinned to a commit |
-| Source | FFmpeg release branch `release/9.1` | mpv release tag (0.42.x or later), not git master |
-| Change | Delete `30-libdvdcss.sh`; libdvdread with `-Dlibdvdcss=disabled`; trimmed configuration below | Delete `libdvdcss` package; libdvdread with `-Dlibdvdcss=disabled`; mpv options below |
-| Runs on | GitHub Actions `ubuntu-latest` (Docker cross-compile, as upstream) | GitHub Actions `ubuntu-latest` (as upstream) |
+| Recipe | FFmpeg-Builds at a pinned commit, changed by `build/native/ffmpeg/prepare.sh` (no fork) | mpv-winbuild-cmake at a pinned commit, changed the same way |
+| Source | FFmpeg `release/9.1` at a pinned commit | mpv release tag (0.42.x or later), not git master |
+| Change | Delete `30-libdvdcss.sh`; libdvdread with `-Dlibdvdcss=disabled` and patched so it never loads libdvdcss at run time; trimmed configuration below | Same libdvdread changes; mpv options below |
+| Runs on | GitHub Actions `ubuntu-latest`, workflow `native-ffmpeg.yml`: Docker cross-compile with upstream's tool images pinned by digest | GitHub Actions `ubuntu-latest` (as upstream) |
 | Output | Release asset in `marcooctavian/movie-house` with SHA-256, plus the complete corresponding source tarball | Same |
 | Rebuilt | On a pin change, by hand-triggered workflow | Same |
-| Guard | CI fails if any shipped binary contains the strings `dvdcss` or `DVDCSS_` | Same |
+| Guard | `scripts/check_no_dvdcss.py` fails the build if any `.dll` or `.exe` contains `dvdcss` in any letter case | Same |
 
 Every app build downloads these assets by URL and SHA-256 from `third_party/versions.json`; nothing is fetched unpinned.
 
 Publishing the source tarballs next to the binaries meets the GPL's requirement to provide corresponding source.
+
+## Why libdvdread is patched
+
+Built without libdvdcss, libdvdread still looks for `libdvdcss-2.dll` when it opens a disc and uses it if the user has
+installed it. Movie House's build replaces that function (`dvdinput_setup` in `src/dvd_input.c`) so it always uses
+the plain reader: `build/native/ffmpeg/patches/libdvdread-no-dvdcss.patch`. Unencrypted discs read as before; an
+encrypted disc fails to open, and the app says so.
+
+## Running the FFmpeg build
+
+1. Change a pin in `build/native/ffmpeg/pins.env` or a line in `drop.txt` in a pull request. The workflow's
+   "Check recipe" job prepares the recipe and lists the FFmpeg configure flags in the run summary.
+2. After merging, start **Native build - FFmpeg** by hand (Actions tab), with "publish" ticked.
+3. It builds on Linux, checks for libdvdcss, packs the complete source, then runs `ffmpeg.exe` on Windows against
+   `scripts/format_coverage.py`. The release is tagged `native/moviehouse-ffmpeg-…` and is not an app release.
+4. Put the zip's URL and SHA-256 in `third_party/versions.json` in a pull request.
 
 ## Trimmed FFmpeg configuration
 
@@ -54,7 +70,8 @@ download, smaller attack surface, fewer licences.
 | libjxl, libopenjpeg, libsnappy (HAP) | Image and professional formats people drop in |
 | libvidstab, libvmaf | Stabiliser (later), quality compare (v1) |
 | libdavs2, libuavs3d | AVS2/AVS3 decoding ("plays anything") |
-| zlib, lzma, iconv, schannel | Basics |
+| zlib, lzma, iconv, schannel | Basics; TLS for HTTPS comes from Windows (schannel), so OpenSSL is not built |
+| libva (VAAPI) | Comes with the recipe; on Windows it runs on D3D12 and does no harm |
 
 | Drop | Why |
 | --- | --- |
@@ -62,8 +79,9 @@ download, smaller attack surface, fewer licences.
 | libaom, librav1e, libkvazaar, libvvenc, libopenh264, libxvid, libxavs2, libtheora, libtwolame | Encoders Movie House does not use (dav1d decodes AV1; FFmpeg has native MPEG-4 Part 2, MP2 and Theora decoding) |
 | avisynth, vapoursynth, frei0r, lv2, librubberband, chromaprint | Scripting and plugin hosts Movie House does not expose |
 | sdl2, openal | Only for `ffplay` and device output; Movie House does not ship `ffplay` |
-| libzmq, libssh, librist, libsrt, libcurl, gmp | Network protocols beyond HTTP(S) and HLS/DASH (FFmpeg's own, with schannel) |
-| libgme, libopenmpt, libaribb24, libaribcaption, liblcevc-dec, liboapv, librsvg | Niche formats; revisit if users ask |
+| libzmq, libssh, librist, libsrt, libcurl, gmp, openssl | Network protocols beyond HTTP(S) and HLS/DASH (FFmpeg's own, with schannel) |
+| libgme, libopenmpt, libaribb24, libaribcaption, liblcevc-dec, liboapv, librsvg, libzvbi | Niche formats; revisit if users ask |
+| whisper | Whisper subtitles is a Later feature |
 
 `scripts/format_coverage.py` runs against the trimmed build in CI and fails the build if any format the brief requires
 goes missing.
