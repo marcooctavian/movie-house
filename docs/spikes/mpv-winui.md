@@ -5,7 +5,7 @@
 **Result: pass, with conditions.** libmpv renders through the new D3D11 render API into a composition swap chain shown
 by a WinUI 3 `SwapChainPanel`. Hardware decoding (`d3d11va`) works, XAML draws on top of the video, and the window
 resizes without errors. On the GPU that drives the display, a warm open shows the first frame in **0.55 s** with
-**no dropped frames**. Getting there needed five settings that Reel must keep (below).
+**no dropped frames**. Getting there needed five settings that Movie House must keep (below).
 
 ## Set-up
 
@@ -13,7 +13,7 @@ resizes without errors. On the GPU that drives the display, a warm open shows th
   (no Visual Studio on the test PC).
 - D3D11 device and swap chain through [Vortice.Windows](https://github.com/amerkoleci/Vortice.Windows) 3.8.3 (MIT);
   `ISwapChainPanelNative::SetSwapChain` called through its vtable.
-- libmpv `mpv v0.42.0-248-g97f1d5071` (shinchiro build `20261204`, spike only; Reel ships its own build, D-012).
+- libmpv `mpv v0.42.0-248-g97f1d5071` (shinchiro build `20261204`, spike only; Movie House ships its own build, D-012).
   `render_d3d11.h` is not in that package; it was taken from mpv at the same commit.
 - Render thread: waits on mpv's update callback, renders into the swap chain's back buffer
   (`MPV_RENDER_PARAM_D3D11_FBO`), presents with vsync, reports the swap. Resize happens on the same thread.
@@ -33,12 +33,12 @@ resizes without errors. On the GPU that drives the display, a warm open shows th
 
 Render errors: 0 in every run. All three window sizes rendered correctly with the XAML overlay on top.
 
-### Where the time went, and the fixes Reel keeps
+### Where the time went, and the fixes Movie House keeps
 
 | Cost | Size | Fix |
 | --- | --- | --- |
 | mpv probing the `dxva2-dxgi` and ANGLE interops | 0.69 s | `gpu-hwdec-interop=d3d11va` |
-| Shaders recompiled on every start | about 0.6 s | `gpu-shader-cache-dir` in Reel's local app data |
+| Shaders recompiled on every start | about 0.6 s | `gpu-shader-cache-dir` in Movie House's local app data |
 | mpv guessing a 30 Hz display from our presents | dropped frames | `display-fps-override` = the monitor's refresh rate |
 | D3D11 device on a GPU that does not drive the display (hybrid laptop) | +0.85 s and dropped frames from cross-GPU copies | Create the device on the adapter whose output shows the window; move it when the window changes monitor |
 | Checking about 25 decoder profiles one by one | 0.98 s on the AMD driver, 0.33 s on Intel (warm runs) | Follows from the previous fix |
@@ -49,7 +49,7 @@ Render errors: 0 in every run. All three window sizes rendered correctly with th
 
 | Target | Result |
 | --- | --- |
-| Video plays within 1 s of a drop | **Met** when warm: 0.55 s from open to first frame. Reel creates libmpv and the render context at start-up, before any drop |
+| Video plays within 1 s of a drop | **Met** when warm: 0.55 s from open to first frame. Movie House creates libmpv and the render context at start-up, before any drop |
 | Window shown within 1 s of launch | **Not yet**: 1.05 s from process start to a ready window in this unoptimised build. Phase 2 adds ReadyToRun and measures again |
 | 60 fps, no tearing | **Met** with the conditions below: 4K60 HDR at 60.0 frames/s and 1 drop (Intel, `fast`) or 59.5 and 4 (AMD, default) |
 | XAML on top of video, resizing | **Met** |
@@ -76,7 +76,7 @@ overlay drawn on top.
   synthetic clip the colours are lighter and less saturated than with the default profile. Which result is closer to
   correct needs real HDR footage, not a test pattern.
 
-**What Reel does (D-015):**
+**What Movie House does (D-015):**
 
 1. Create the D3D11 device on the GPU that shows the window.
 2. Start with mpv's default quality. If mpv reports dropped or delayed frames in the first 2 s of playback, step down
@@ -86,7 +86,7 @@ overlay drawn on top.
 
 ## Open items for Phase 2
 
-1. Measure the first-run cost on a clean install with Reel's own trimmed libmpv.
+1. Measure the first-run cost on a clean install with Movie House's own trimmed libmpv.
 2. Show the first video frame before the audio device is open (or open audio in parallel), so slow Bluetooth devices
    do not delay the picture.
 3. Re-test on an NVIDIA PC (nightly GPU runner).

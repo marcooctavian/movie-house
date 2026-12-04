@@ -1,5 +1,5 @@
 {
-  "_comment": "Pinned native binaries. Phase 1: the upstream prebuilt builds below are for developer spikes only and are never shipped (they contain libdvdcss, see docs/build/native-builds.md). Phase 2 replaces them with Reel's own builds.",
+  "_comment": "Pinned native binaries. Phase 1: the upstream prebuilt builds below are for developer spikes only and are never shipped (they contain libdvdcss, see docs/build/native-builds.md). Phase 2 replaces them with Movie House's own builds.",
   "ffmpeg": {
     "version": "n9.1-7-gb19b76de55",
     "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-03-12-48/ffmpeg-n9.1-7-gb19b76de55-win64-gpl-shared-9.1.zip",
