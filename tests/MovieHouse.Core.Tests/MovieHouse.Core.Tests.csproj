@@ -13,6 +13,10 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Real ffprobe output for small generated clips (see Probe/README.md). -->
+    <None Include="Probe\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\src\MovieHouse.Core\MovieHouse.Core.csproj" />
     <ProjectReference Include="..\..\src\MovieHouse.Media.FFmpeg\MovieHouse.Media.FFmpeg.csproj" />
   </ItemGroup>
