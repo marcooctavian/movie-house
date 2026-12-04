@@ -6,5 +6,10 @@ publish/
 .vscode/
 *.user
 TestResults/
+__pycache__/
 # Large sample media is generated or downloaded by scripts, never committed
 tests/fixtures/media/
+# Native binaries are downloaded by pin (third_party/versions.json), never committed
+*.dll
+*.exe
+/third_party/cache/
