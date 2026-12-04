@@ -1,0 +1,10 @@
+bin/
+obj/
+artifacts/
+publish/
+.vs/
+.vscode/
+*.user
+TestResults/
+# Large sample media is generated or downloaded by scripts, never committed
+tests/fixtures/media/
