@@ -63,3 +63,23 @@ confirmed with the owner first.
 - **Decision:** The MVP holds only what the brief's Phase 2 list and definition of done need, plus accessibility.
   66 features remain in the MVP; 31 moved to v1 (list in `research/feature-matrix.md`, "MVP scope"). The 10 MVP
   goals no longer include *Make a GIF* or *Edit-friendly*; *Send by email (25 MB)* and *Keep as is* take their places.
+
+## D-012: Reel builds its own FFmpeg and libmpv, without libdvdcss
+- **Context:** Both prebuilt Windows builds (FFmpeg-Builds GPL and shinchiro libmpv) statically link libdvdcss, which
+  decrypts CSS-protected DVDs. Found on 3 Dec 2026 in their build scripts and in the binaries. Reel ships no code that
+  breaks copy protection.
+- **Decision:** Fork both public build recipes, pin them, remove libdvdcss, and build in GitHub Actions. Publish binaries
+  and complete corresponding source as release assets. CI fails if any shipped binary contains `dvdcss`.
+  Details: `docs/build/native-builds.md`.
+- **Consequences:** A one-off build pipeline in Phase 2 (estimated 1–3 h per build, cached). This replaces "use the
+  prebuilt binaries" from D-004; the GPL-3.0 licence choice is unaffected. Prebuilt binaries stay allowed for local spikes.
+
+## D-013: Trimmed FFmpeg configuration
+- **Decision:** Keep only the external libraries Reel uses (list in `docs/build/native-builds.md`); drop about 30,
+  including unused encoders, plugin hosts, `ffplay` dependencies and extra network protocols.
+- **Consequences:** `scripts/format_coverage.py` guards the brief's 50 required formats in CI.
+
+## D-014: Hardware encoders detected by parallel background test encodes
+- **Decision:** Per spike (`docs/spikes/hw-detect.md`): test-encode 1 s through every compiled-in hardware encoder, in
+  parallel (4.5 s on the Phase 1 PC), never blocking the UI; cache per GPU and driver version; prefer NVENC, then
+  Quick Sync, then AMF.

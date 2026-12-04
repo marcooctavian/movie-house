@@ -1,0 +1,15 @@
+{
+  "_comment": "Pinned native binaries. Phase 1: the upstream prebuilt builds below are for developer spikes only and are never shipped (they contain libdvdcss, see docs/build/native-builds.md). Phase 2 replaces them with Reel's own builds.",
+  "ffmpeg": {
+    "version": "n9.1-7-gb19b76de55",
+    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-03-12-48/ffmpeg-n9.1-7-gb19b76de55-win64-gpl-shared-9.1.zip",
+    "sha256": "f1e4352a347a840c363accc45c979cbafe9ce45e2bf2ed79aa774db582fd813a",
+    "shippable": false
+  },
+  "libmpv": {
+    "version": "20261204-git-97f1d50712",
+    "url": "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261204/mpv-dev-x86_64-20261204-git-97f1d50712.7z",
+    "sha256": "eab23d8f7ccdc68e09c12372338a23fee8e279e6f74ddccc5b449cf2919ad201",
+    "shippable": false
+  }
+}

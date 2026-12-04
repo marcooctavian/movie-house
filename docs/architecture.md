@@ -180,7 +180,10 @@ stateDiagram-v2
 
 ## Bundled binaries and licensing
 
-What is available today constrains the licence decision:
+> **Updated by D-012:** both prebuilt builds below contain libdvdcss, so Reel builds its own FFmpeg and libmpv from the
+> same recipes without it (`docs/build/native-builds.md`). The licence decision (GPL-3.0-or-later, D-004) is unchanged.
+
+What was available when the licence was chosen:
 
 | Binary | Source | Licence as built | Size |
 | --- | --- | --- | --- |
@@ -192,8 +195,8 @@ What is available today constrains the licence decision:
 default; an LGPL libmpv needs mpv built with `-Dgpl=false` *and* linked against an LGPL FFmpeg. libmpv is loaded
 in-process, so with the available GPL build Reel itself must be GPL-compatible.
 
-- **Option A (GPL-3.0-or-later, recommended):** use shinchiro libmpv and a GPL FFmpeg as published. No custom
-  native build pipeline. Best encoders everywhere.
+- **Option A (GPL-3.0-or-later, chosen):** GPL libmpv and GPL FFmpeg. Best encoders everywhere. (A custom build
+  pipeline turned out to be needed anyway, for D-012.)
 - **Option B (MIT):** Reel must build and maintain its own LGPL libmpv + LGPL FFmpeg in CI (several hours per
   build, a new maintenance burden), and loses x264/x265.
 
