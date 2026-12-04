@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Movie House goal",
+  "description": "One goal shown on the Home screen. Read by MovieHouse.Core.Goals.GoalCatalog.",
+  "type": "object",
+  "required": ["id", "order", "name", "description", "kind", "container", "subtitles"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "order": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "suffix": { "type": "string", "description": "Added to the output file name: 'Holiday (smaller).mp4'. Omitted: the extension alone differs." },
+    "kind": { "enum": ["video", "remux", "extractAudio", "convertAudio"] },
+    "container": { "enum": ["mp4", "mkv", "webm", "mp3", "m4a", "flac", "opus", "wav", "auto"] },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["codecs", "hdr", "preferHardware"],
+      "properties": {
+        "codecs": { "type": "array", "items": { "enum": ["h264", "hevc", "av1"] }, "minItems": 1, "description": "In order of preference." },
+        "maxLongEdge": { "type": "integer" },
+        "maxShortEdge": { "type": "integer" },
+        "maxFrameRate": { "type": "number" },
+        "quality": { "enum": ["small", "balanced", "high", "archival"] },
+        "targetSizeMB": { "type": "number", "description": "Fit the whole file in this many megabytes (10^6 bytes). Overrides quality." },
+        "hdr": { "enum": ["keep", "toSdr"] },
+        "preferHardware": { "type": "boolean" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["codec"],
+      "properties": {
+        "codec": { "enum": ["aac", "mp3", "opus", "flac", "pcm", "copy"] },
+        "bitrateKbps": { "type": "integer" },
+        "maxChannels": { "type": "integer" },
+        "copyCodecs": { "type": "array", "items": { "type": "string" }, "description": "Source codecs kept as they are; '*' keeps any." },
+        "tracks": { "enum": ["main", "all"], "description": "Keep only the main audio track (default) or every track." }
+      }
+    },
+    "subtitles": { "enum": ["none", "keepText", "keepAll"] }
+  }
+}

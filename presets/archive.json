@@ -1,0 +1,26 @@
+{
+  "$schema": "./goal.schema.json",
+  "id": "archive",
+  "order": 7,
+  "name": "Archive",
+  "description": "Near-original quality in a modern format (AV1). Slow, but small and future-proof.",
+  "suffix": "archive",
+  "kind": "video",
+  "container": "mkv",
+  "video": {
+    "codecs": [
+      "av1"
+    ],
+    "quality": "archival",
+    "hdr": "keep",
+    "preferHardware": false
+  },
+  "audio": {
+    "codec": "copy",
+    "copyCodecs": [
+      "*"
+    ],
+    "tracks": "all"
+  },
+  "subtitles": "keepAll"
+}

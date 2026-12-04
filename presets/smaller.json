@@ -1,0 +1,30 @@
+{
+  "$schema": "./goal.schema.json",
+  "id": "smaller",
+  "order": 1,
+  "name": "Make it smaller",
+  "description": "Same video in a much smaller file. Looks the same on most screens.",
+  "suffix": "smaller",
+  "kind": "video",
+  "container": "mp4",
+  "video": {
+    "codecs": [
+      "hevc",
+      "h264"
+    ],
+    "maxLongEdge": 1920,
+    "maxShortEdge": 1080,
+    "maxFrameRate": 60,
+    "quality": "small",
+    "hdr": "keep",
+    "preferHardware": true
+  },
+  "audio": {
+    "codec": "aac",
+    "bitrateKbps": 128,
+    "maxChannels": 2,
+    "copyCodecs": [],
+    "tracks": "main"
+  },
+  "subtitles": "keepText"
+}
