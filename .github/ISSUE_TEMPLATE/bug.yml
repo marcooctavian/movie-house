@@ -1,0 +1,27 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: The file
+      description: Container, codecs and size if you know them (Movie House's "Copy media info" button gives all of it). Don't attach private videos.
+  - type: input
+    id: version
+    attributes:
+      label: Movie House version
+      description: Settings > About
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and GPU
