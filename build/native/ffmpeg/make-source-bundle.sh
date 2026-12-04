@@ -28,7 +28,7 @@ git -C "$WORK/ffmpeg" archive --format=tar --prefix=ffmpeg/ "$FFMPEG_COMMIT" | x
 
 # The recipe as built: FFmpeg-Builds after prepare.sh, and Movie House's build files.
 tar -C "$FB" --exclude=./.git --exclude=./.cache --exclude=./artifacts --exclude=./ffbuild -cJf "$ROOT/recipe-ffmpeg-builds.tar.xz" .
-tar -C "$REPO" -cJf "$ROOT/recipe-movie-house.tar.xz" build/native/ffmpeg scripts/check_no_dvdcss.py .github/workflows/native-ffmpeg.yml
+tar -C "$REPO" -cJf "$ROOT/recipe-movie-house.tar.xz" build/native/ffmpeg scripts/check_dvdcss.py .github/workflows/native-ffmpeg.yml
 
 cat > "$ROOT/README.txt" <<EOF
 Complete corresponding source for Movie House's FFmpeg build (win64, GPL, shared libraries).

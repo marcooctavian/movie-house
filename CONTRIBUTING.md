@@ -23,8 +23,9 @@ FFmpeg and libmpv are downloaded by the build from the pinned releases in `third
 
 ## Rules that are not negotiable
 
-- **No code that breaks copy protection.** Movie House reads unencrypted DVD and Blu-ray only; libdvdcss is never
-  linked or loaded.
+- **Copy protection: DVD only, through libdvdcss.** Movie House reads CSS-encrypted DVDs through libdvdcss, as built
+  by the upstream recipes (D-017). Blu-ray is unencrypted only: no AACS or BD+ code or keys. Write no decryption code
+  of your own.
 - **No copied code** from projects whose licence or terms don't allow it. In particular, nothing from HandBrake:
   write it yourself.
 - **The original file is never changed.** Conversions write a new file.

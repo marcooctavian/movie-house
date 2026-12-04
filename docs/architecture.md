@@ -180,8 +180,8 @@ stateDiagram-v2
 
 ## Bundled binaries and licensing
 
-> **Updated by D-012:** both prebuilt builds below contain libdvdcss, so Movie House builds its own FFmpeg and libmpv from the
-> same recipes without it (`docs/build/native-builds.md`). The licence decision (GPL-3.0-or-later, D-004) is unchanged.
+> **Updated by D-012 and D-017:** Movie House builds its own FFmpeg and libmpv from the same recipes, trimmed, with
+> libdvdcss kept so encrypted DVDs open (`docs/build/native-builds.md`). The licence decision (GPL-3.0-or-later, D-004) is unchanged.
 
 What was available when the licence was chosen:
 

@@ -1,5 +1,5 @@
 {
-  "_comment": "Pinned native binaries. ffmpeg is Movie House's own build (build/native/ffmpeg, no libdvdcss) and ships. libmpv is still an upstream prebuilt for development only, never shipped, until build/native/mpv runs in CI.",
+  "_comment": "Pinned native binaries. ffmpeg is Movie House's own build (build/native/ffmpeg) and ships; the build below predates D-017 and has no libdvdcss, so encrypted DVDs open only after the next native build. libmpv is still an upstream prebuilt for development only, never shipped, until build/native/mpv runs in CI.",
   "ffmpeg": {
     "version": "n9.1-10-g918444b930",
     "url": "https://github.com/marcooctavian/movie-house/releases/download/native%2Fmoviehouse-ffmpeg-9.1-918444b930-win64-gpl-shared-r2/moviehouse-ffmpeg-9.1-918444b930-win64-gpl-shared.zip",
