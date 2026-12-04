@@ -1,10 +1,12 @@
 {
-  "_comment": "Pinned native binaries. Phase 1: the upstream prebuilt builds below are for developer spikes only and are never shipped (they contain libdvdcss, see docs/build/native-builds.md). Phase 2 replaces them with Movie House's own builds.",
+  "_comment": "Pinned native binaries. ffmpeg is Movie House's own build (build/native/ffmpeg, no libdvdcss) and ships. libmpv is still an upstream prebuilt for development only, never shipped, until build/native/mpv runs in CI.",
   "ffmpeg": {
-    "version": "n9.1-7-gb19b76de55",
-    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-03-12-48/ffmpeg-n9.1-7-gb19b76de55-win64-gpl-shared-9.1.zip",
-    "sha256": "f1e4352a347a840c363accc45c979cbafe9ce45e2bf2ed79aa774db582fd813a",
-    "shippable": false
+    "version": "n9.1-10-g918444b930",
+    "url": "https://github.com/marcooctavian/movie-house/releases/download/native%2Fmoviehouse-ffmpeg-9.1-918444b930-win64-gpl-shared-r2/moviehouse-ffmpeg-9.1-918444b930-win64-gpl-shared.zip",
+    "sha256": "4a2ff783d8a5d3561d409448cd81b0d850fef5ccd781cd9e9b78ddd5807697c3",
+    "source": "https://github.com/marcooctavian/movie-house/releases/download/native%2Fmoviehouse-ffmpeg-9.1-918444b930-win64-gpl-shared-r2/moviehouse-ffmpeg-9.1-918444b930-win64-gpl-shared-source.tar",
+    "sourceSha256": "37b872a1b56d81d7b9010c6d853a2a56f914ec95a8952a134cd4fd4a30a870ff",
+    "shippable": true
   },
   "libmpv": {
     "version": "20261204-git-97f1d50712",
