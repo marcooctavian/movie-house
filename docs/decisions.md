@@ -13,7 +13,7 @@ confirmed with the owner first.
 - **Decision:** Target `net10.0` / `net10.0-windows`, Windows App SDK 2.7.
 - **Consequences:** Visual Studio 2026 or the .NET 10 SDK is required to build.
 
-## D-003: Player is libmpv through the D3D11 render API — proposed, decided by the Phase 1 spike
+## D-003: Player is libmpv through the D3D11 render API — confirmed by the Phase 1 spike (`docs/spikes/mpv-winui.md`)
 - **Context:** libmpv gives the best HDR tone mapping and subtitle rendering, and uses the same FFmpeg as the converter.
   The D3D11 render backend shipped in mpv 0.42.0 (5 Nov 2026) and is not yet used by any maintained WinUI 3 project.
 - **Decision:** Render libmpv into a WinUI `SwapChainPanel` through the D3D11 render API. If the spike fails
@@ -83,3 +83,14 @@ confirmed with the owner first.
 - **Decision:** Per spike (`docs/spikes/hw-detect.md`): test-encode 1 s through every compiled-in hardware encoder, in
   parallel (4.5 s on the Phase 1 PC), never blocking the UI; cache per GPU and driver version; prefer NVENC, then
   Quick Sync, then AMF.
+
+## D-015: Player GPU and rendering quality
+- **Context:** Player spike (`docs/spikes/mpv-winui.md`). On a hybrid laptop, a D3D11 device on the GPU that does not
+  drive the display adds 0.85 s and dropped frames. The integrated GPU cannot run mpv's default rendering at 4K60 HDR
+  (15 frames/s), but runs the `fast` profile at 60.
+- **Decision:** Create the device on the GPU that shows the window. Start at default quality; step down to `fast` per
+  file when mpv reports dropped frames in the first 2 s. Offer "Use the faster GPU for video" in Settings. Always set
+  `gpu-hwdec-interop=d3d11va`, a persistent `gpu-shader-cache-dir`, and `display-fps-override` to the monitor's rate.
+  Create libmpv and its render context at app start, so a drop only opens the file.
+- **Consequences:** Measured warm open → first frame: 0.55 s (1080p) and 0.61 s (4K60 HDR, `fast`). App launch to
+  ready window is 1.05 s before start-up optimisation; Phase 2 measures again with ReadyToRun.
