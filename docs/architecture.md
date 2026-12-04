@@ -227,7 +227,8 @@ small freely-licensed real-world samples are downloaded and checksum-pinned. The
 /tests
   MovieHouse.Core.Tests/  MovieHouse.Media.Tests/  MovieHouse.App.UITests/  fixtures/generate.ps1
 /presets        goal JSON files
-/third_party    pinned versions, checksums and download scripts for ffmpeg and libmpv
+/third_party    pinned versions and checksums of the native builds
+/build/native   FFmpeg and libmpv build recipes (run in GitHub Actions)
 /docs           brief, decisions, architecture, research
 ```
 

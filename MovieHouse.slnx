@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MovieHouse.App/MovieHouse.App.csproj" />
+    <Project Path="src/MovieHouse.Core/MovieHouse.Core.csproj" />
+    <Project Path="src/MovieHouse.Media.FFmpeg/MovieHouse.Media.FFmpeg.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MovieHouse.Core.Tests/MovieHouse.Core.Tests.csproj" />
+  </Folder>
+</Solution>
