@@ -12,8 +12,9 @@ Movie House is a Windows 11 media player and converter (WinUI 3, .NET 10, FFmpeg
 - **Phases** (brief): stop for the owner's review at the end of each phase (Phase 1 done 3 Dec 2026; Phase 2 = MVP).
 - **Pull requests**: one small PR per step, conventional commits (`feat:`, `fix:`, `docs:`, `build:`, `chore:`,
   `test:`), merge commits. The owner allows Claude to merge its own PRs once CI is green.
-- **Copy protection**: unencrypted DVD and Blu-ray only. No code or library that breaks copy protection: no
-  libdvdcss, linked or loaded. `scripts/check_no_dvdcss.py` guards every native build.
+- **Copy protection** (D-017): DVDs, encrypted or not, through libdvdcss in the native builds;
+  `scripts/check_dvdcss.py` fails a build that lacks it. Blu-ray is unencrypted only: no AACS or BD+ code or keys.
+  Write no decryption code of your own.
 - **Licences**: Movie House is GPL-3.0-or-later. Never copy code or preset files from HandBrake or other projects;
   write it from scratch. No "non-free" FFmpeg parts. New third-party code goes in `THIRD_PARTY_NOTICES.md`.
 - **Binaries**: never commit `.dll`/`.exe` files. Native builds come from `build/native/*` via GitHub Actions, and

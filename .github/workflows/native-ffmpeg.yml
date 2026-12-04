@@ -1,7 +1,7 @@
 name: Native build - FFmpeg
 
-# Builds the FFmpeg that Movie House ships: FFmpeg-Builds' recipe with libdvdcss removed and unused libraries dropped
-# (docs/build/native-builds.md, D-012, D-013). Started by hand; tick "publish" to attach the result to a release.
+# Builds the FFmpeg that Movie House ships: FFmpeg-Builds' recipe with unused libraries dropped; libdvdcss is kept
+# (docs/build/native-builds.md, D-012, D-013, D-017). Started by hand; tick "publish" to attach the result to a release.
 
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ on:
   pull_request:
     paths:
       - build/native/ffmpeg/**
-      - scripts/check_no_dvdcss.py
+      - scripts/check_dvdcss.py
       - .github/workflows/native-ffmpeg.yml
 
 permissions:
@@ -42,7 +42,7 @@ jobs:
           cd ffbuilds
           ./generate.sh "$TARGET" "$VARIANT" "$FFMPEG_ADDIN"
           grep -o 'FF_CONFIGURE="[^"]*"' Dockerfile | tr ' ' '\n' | sort | tee -a "$GITHUB_STEP_SUMMARY"
-          if grep -qi dvdcss Dockerfile; then echo "libdvdcss is still in the build" >&2; exit 1; fi
+          if ! grep -qi dvdcss Dockerfile; then echo "libdvdcss is missing from the build" >&2; exit 1; fi
 
   build:
     name: Build FFmpeg (win64)
@@ -82,7 +82,7 @@ jobs:
           cp ffbuilds/artifacts/*.zip "out/$NAME.zip"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
       - name: Check for libdvdcss
-        run: python3 scripts/check_no_dvdcss.py out/*.zip
+        run: python3 scripts/check_dvdcss.py out/*.zip
       - name: Pack the complete source
         run: bash build/native/ffmpeg/make-source-bundle.sh ffbuilds . "out/${{ steps.collect.outputs.name }}-source.tar"
       - name: Checksums
@@ -121,7 +121,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { Get-Content coverage.md >> $env:GITHUB_STEP_SUMMARY; exit 1 }
           Get-Content coverage.md >> $env:GITHUB_STEP_SUMMARY
       - name: Check for libdvdcss
-        run: python scripts/check_no_dvdcss.py ffmpeg
+        run: python scripts/check_dvdcss.py ffmpeg
 
   publish:
     name: Publish release
@@ -148,7 +148,7 @@ jobs:
           FFmpeg for Movie House, built by [run ${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
 
           - FFmpeg \`$FFMPEG_COMMIT\` (release/$FFMPEG_ADDIN), recipe FFmpeg-Builds \`$FFBUILDS_COMMIT\`
-          - No libdvdcss: unencrypted DVD and Blu-ray only. Libraries: see docs/build/native-builds.md.
+          - Includes libdvdcss: reads CSS-encrypted DVDs (D-017). Blu-ray: unencrypted only. Libraries: see docs/build/native-builds.md.
           - \`$NAME-source.tar\` is the complete corresponding source (GPL-3.0).
 
           Not an app release: the app downloads this by URL and SHA-256 from third_party/versions.json.

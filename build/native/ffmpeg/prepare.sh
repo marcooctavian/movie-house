@@ -30,23 +30,11 @@ sed -i "s|^    cd ffmpeg\$|    cd ffmpeg\n    git checkout --detach $FFMPEG_COMM
 grep -qx "    git checkout --detach $FFMPEG_COMMIT" build.sh || fail "could not pin the FFmpeg commit in build.sh"
 grep -qx "GIT_BRANCH=\"release/$FFMPEG_ADDIN\"" "addins/$FFMPEG_ADDIN.sh" || fail "addin $FFMPEG_ADDIN is not release/$FFMPEG_ADDIN"
 
-# 3. No libdvdcss: remove it, build libdvdread without it, and patch libdvdread so it never loads it at run time.
+# 3. Keep libdvdcss (D-017): encrypted DVDs open. Upstream builds it and links it into libdvdread; check it still does.
 DVDREAD=scripts.d/50-dvd/40-libdvdread.sh
-rm -f scripts.d/50-dvd/30-libdvdcss.sh
-sed -i 's|-Dlibdvdcss=enabled|-Dlibdvdcss=disabled|' "$DVDREAD"
-grep -q -- '-Dlibdvdcss=disabled' "$DVDREAD" || fail "could not disable libdvdcss in $DVDREAD"
-grep -q '^ffbuild_dockerbuild() {$' "$DVDREAD" || fail "ffbuild_dockerbuild not found in $DVDREAD"
-{
-    sed -n '1,/^ffbuild_dockerbuild() {$/p' "$DVDREAD"
-    echo "    # Movie House: never link or load libdvdcss; unencrypted discs only."
-    echo "    git apply --verbose <<'MOVIEHOUSE_PATCH'"
-    cat "$HERE/patches/libdvdread-no-dvdcss.patch"
-    echo "MOVIEHOUSE_PATCH"
-    sed -n '/^ffbuild_dockerbuild() {$/,$p' "$DVDREAD" | tail -n +2
-} > "$DVDREAD.new"
-mv "$DVDREAD.new" "$DVDREAD"
-grep -q "Movie House build: no copy-protection support" "$DVDREAD" || fail "could not add the libdvdread patch"
-if find scripts.d -iname '*dvdcss*' | grep -q .; then fail "a libdvdcss stage is still present"; fi
+[[ -f scripts.d/50-dvd/30-libdvdcss.sh ]] || fail "FFmpeg-Builds no longer has the libdvdcss stage"
+grep -q -- '-Dlibdvdcss=enabled' "$DVDREAD" || fail "libdvdread in $DVDREAD is no longer built with libdvdcss"
+grep -qE '^50-dvd(/|/30-libdvdcss\.sh|/40-libdvdread\.sh)?$' "$HERE/drop.txt" && fail "drop.txt drops libdvdcss or libdvdread"
 
 # 4. Libraries Movie House does not ship.
 while read -r entry; do

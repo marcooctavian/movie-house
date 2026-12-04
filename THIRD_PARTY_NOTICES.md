@@ -49,7 +49,8 @@ binaries at <https://github.com/marcooctavian/movie-house/releases>. Movie House
 | zimg | Scaling and colour conversion | WTFPL | https://github.com/sekrit-twc/zimg |
 | libplacebo | HDR tone mapping, GPU rendering | LGPL-2.1-or-later | https://code.videolan.org/videolan/libplacebo |
 | Little CMS (lcms2) | Colour management | MIT | https://www.littlecms.com |
-| libdvdread, libdvdnav (built **without** libdvdcss) | Unencrypted DVD input | GPL-2.0-or-later | https://code.videolan.org/videolan |
+| libdvdread, libdvdnav | DVD input | GPL-2.0-or-later | https://code.videolan.org/videolan |
+| libdvdcss | Reading CSS-encrypted DVDs | GPL-2.0-or-later | https://code.videolan.org/videolan/libdvdcss |
 | libbluray | Unencrypted Blu-ray input | LGPL-2.1-or-later | https://code.videolan.org/videolan/libbluray |
 | libudfread | UDF disc images | LGPL-2.1-or-later | https://code.videolan.org/videolan/libudfread |
 | libxml2 | DASH input | MIT | https://gitlab.gnome.org/GNOME/libxml2 |
@@ -78,8 +79,7 @@ binaries at <https://github.com/marcooctavian/movie-house/releases>. Movie House
 
 ## Not included
 
-- **libdvdcss** is not included and Movie House cannot decrypt protected DVDs or Blu-ray discs. CI fails any build whose binaries
-  contain it.
+- **Blu-ray decryption** (libaacs, libbdplus and their keys) is not included. Movie House reads unencrypted Blu-ray discs only.
 - **libfdk_aac** and other `--enable-nonfree` components are not included; they cannot be redistributed with GPL code.
   Movie House uses FFmpeg's own AAC encoder.
 - **HandBrake** code and preset files are not included. Movie House's presets are written from scratch.

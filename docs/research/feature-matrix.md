@@ -28,9 +28,9 @@ audio.
 | Movie House phase | Features |
 | --- | --- |
 | MVP | 66 |
-| v1 | 110 |
+| v1 | 111 |
 | Later | 40 |
-| No | 11 |
+| No | 10 |
 | **Total** | **227** |
 
 ## 1. Input and sources
@@ -54,12 +54,12 @@ audio.
 
 | Feature | HB | AVC | SB | Movie House | Note |
 | --- | --- | --- | --- | --- | --- |
-| Unencrypted DVD: disc, VIDEO_TS folder, ISO | ● | ◐ |  | v1 | AVC documents disc only |
+| DVD, encrypted or not: disc, VIDEO_TS folder, ISO | ● | ◐ |  | v1 | AVC documents disc only; encrypted through libdvdcss (D-017) |
 | Unencrypted Blu-ray: disc, BDMV folder, ISO | ● |  |  | v1 | libbluray |
 | Angle selection | ● |  |  | v1 | |
 | Skip duplicate titles / filter short titles | ● | ● |  | v1 | |
 | Audio CD import |  | ● |  | Later | |
-| Copy-protection or region-code removal |  | ◐ |  | No | AVC's DVD page claims "break DVD region codes". Movie House never circumvents protection (brief) |
+| Copy-protection or region-code removal |  | ◐ |  | v1 | AVC's DVD page claims "break DVD region codes". Movie House reads CSS-encrypted DVDs (DVD only) through libdvdcss (D-017); no Blu-ray decryption |
 | Burn to DVD with menu templates (authoring) |  | ● |  | Later | Brief: Phase 4 |
 
 ## 3. Output containers

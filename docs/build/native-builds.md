@@ -1,19 +1,20 @@
 # Native builds: FFmpeg and libmpv
 
-> Phase 1 result. Decision D-012 and D-013 in `docs/decisions.md`.
+> Phase 1 result, changed on 4 Dec 2026. Decisions D-012, D-013 and D-017 in `docs/decisions.md`.
 
 ## Why Movie House builds its own
 
-Movie House cannot ship the prebuilt Windows binaries as they are. Checked on 3 Dec 2026:
+Movie House builds both from the upstream recipes so that every shipped binary is pinned, trimmed (D-013) and published
+with its complete source. Both prebuilt builds, checked on 3 Dec 2026, include libdvdcss; Movie House keeps it (D-017):
 
-| Prebuilt | Pinned build | Problem |
+| Prebuilt | Pinned build | libdvdcss |
 | --- | --- | --- |
 | FFmpeg ([FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds), GPL shared) | `ffmpeg-n9.1-7-gb19b76de55-win64-gpl-shared-9.1.zip`, tag `autobuild-2026-12-03-12-48`, SHA-256 `f1e4352a…813a` | `scripts.d/50-dvd/40-libdvdread.sh` builds libdvdread with `-Dlibdvdcss=enabled`; `avformat-63.dll` contains libdvdcss (`DVDCSS_METHOD`, `DVDCSS_CACHE` strings) |
 | libmpv ([shinchiro/mpv-winbuild-cmake](https://github.com/shinchiro/mpv-winbuild-cmake)) | `mpv-dev-x86_64-20261204-git-97f1d50712.7z`, tag `20261204`, SHA-256 `eab23d8f…d201` | `packages/libdvdread.cmake` depends on libdvdcss with `-Dlibdvdcss=enabled`; `libmpv-2.dll` contains it |
 
-libdvdcss decrypts CSS-protected DVDs. Movie House's rule is unencrypted discs only and no code that breaks copy protection
-(brief; plan *Licensing and legal*). So Movie House builds both from the same public recipes with libdvdcss removed. Unencrypted
-DVD and Blu-ray support stays: libdvdread, libdvdnav and libbluray work without it.
+libdvdcss decrypts CSS-protected DVDs. D-012 first removed it; on 4 Dec 2026 the owner decided to keep it (D-017), because
+researching old and defunct videos often needs encrypted discs that exist nowhere else. Blu-ray stays unencrypted only:
+libbluray is built without libaacs or libbdplus.
 
 The prebuilt binaries are still fine for throwaway spikes on a developer PC; they are never committed, bundled or published.
 
@@ -23,29 +24,28 @@ The prebuilt binaries are still fine for throwaway spikes on a developer PC; the
 | --- | --- | --- |
 | Recipe | FFmpeg-Builds at a pinned commit, changed by `build/native/ffmpeg/prepare.sh` (no fork) | mpv-winbuild-cmake at a pinned commit, changed the same way |
 | Source | FFmpeg `release/9.1` at a pinned commit | mpv release tag (0.42.x or later), not git master |
-| Change | Delete `30-libdvdcss.sh`; libdvdread with `-Dlibdvdcss=disabled` and patched so it never loads libdvdcss at run time; trimmed configuration below | Same libdvdread changes; mpv options below |
+| Change | Pins and trimmed configuration below; libdvdcss kept as upstream builds it | mpv options below; libdvdcss kept |
 | Runs on | GitHub Actions `ubuntu-latest`, workflow `native-ffmpeg.yml`: Docker cross-compile with upstream's tool images pinned by digest | GitHub Actions `ubuntu-latest` (as upstream) |
 | Output | Release asset in `marcooctavian/movie-house` with SHA-256, plus the complete corresponding source tarball | Same |
 | Rebuilt | On a pin change, by hand-triggered workflow | Same |
-| Guard | `scripts/check_no_dvdcss.py` fails the build if any `.dll` or `.exe` contains `dvdcss` in any letter case | Same |
+| Guard | `prepare.sh` fails if upstream stops building libdvdcss; `scripts/check_dvdcss.py` fails the build if no `.dll` or `.exe` contains it | Same |
 
 Every app build downloads these assets by URL and SHA-256 from `third_party/versions.json`; nothing is fetched unpinned.
 
 Publishing the source tarballs next to the binaries meets the GPL's requirement to provide corresponding source.
 
-## Why libdvdread is patched
+## Encrypted DVDs
 
-Built without libdvdcss, libdvdread still looks for `libdvdcss-2.dll` when it opens a disc and uses it if the user has
-installed it. Movie House's build replaces that function (`dvdinput_setup` in `src/dvd_input.c`) so it always uses
-the plain reader: `build/native/ffmpeg/patches/libdvdread-no-dvdcss.patch`. Unencrypted discs read as before; an
-encrypted disc fails to open, and the app says so.
+FFmpeg-Builds links libdvdcss statically into libdvdread, which ends up in `avformat-*.dll`. When libdvdread opens a disc
+it uses libdvdcss to read CSS-encrypted titles; unencrypted discs read as before. D-012 had patched libdvdread so it
+never used libdvdcss; D-017 removed that patch.
 
 ## Running the FFmpeg build
 
 1. Change a pin in `build/native/ffmpeg/pins.env` or a line in `drop.txt` in a pull request. The workflow's
    "Check recipe" job prepares the recipe and lists the FFmpeg configure flags in the run summary.
 2. After merging, start **Native build - FFmpeg** by hand (Actions tab), with "publish" ticked.
-3. It builds on Linux, checks for libdvdcss, packs the complete source, then runs `ffmpeg.exe` on Windows against
+3. It builds on Linux, checks that libdvdcss is in, packs the complete source, then runs `ffmpeg.exe` on Windows against
    `scripts/format_coverage.py`. The release is tagged `native/moviehouse-ffmpeg-…` and is not an app release.
 4. Put the zip's URL and SHA-256 in `third_party/versions.json` in a pull request.
 
@@ -63,7 +63,8 @@ download, smaller attack surface, fewer licences.
 | amf, ffnvcodec (NVENC/NVDEC), libvpl (Quick Sync), vulkan, opencl, d3d11va, d3d12va | Hardware encode and decode |
 | libass, libfreetype, libharfbuzz, libfribidi, fontconfig | Subtitle burn-in |
 | libzimg, libplacebo, lcms2 | Scaling, HDR tone mapping, colour management |
-| libdvdread, libdvdnav (without libdvdcss), libbluray | Unencrypted DVD and Blu-ray input |
+| libdvdread, libdvdnav, libdvdcss | DVD input, encrypted or not (D-017) |
+| libbluray | Unencrypted Blu-ray input |
 | libxml2 | DASH input |
 | libsoxr | High-quality audio resampling |
 | libopencore-amrnb/wb | AMR audio in old phone videos (3GP) |
@@ -75,7 +76,6 @@ download, smaller attack surface, fewer licences.
 
 | Drop | Why |
 | --- | --- |
-| libdvdcss | Breaks copy protection |
 | libaom, librav1e, libkvazaar, libvvenc, libopenh264, libxvid, libxavs2, libtheora, libtwolame | Encoders Movie House does not use (dav1d decodes AV1; FFmpeg has native MPEG-4 Part 2, MP2 and Theora decoding) |
 | avisynth, vapoursynth, frei0r, lv2, librubberband, chromaprint | Scripting and plugin hosts Movie House does not expose |
 | sdl2, openal | Only for `ffplay` and device output; Movie House does not ship `ffplay` |
@@ -88,7 +88,7 @@ goes missing.
 
 ## libmpv options
 
-Same as upstream except: libdvdcss removed; `-Djavascript=disabled`, `-Dlua=disabled` (no user scripts in an embedded
+Same as upstream (libdvdcss included) except: `-Djavascript=disabled`, `-Dlua=disabled` (no user scripts in an embedded
 player), `-Dpdf-build=disabled`, `-Dlibcurl=disabled` (FFmpeg handles HTTP). It links its own FFmpeg built with the same
 trimmed configuration, so "it plays" and "it converts" agree.
 

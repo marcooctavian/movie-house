@@ -65,6 +65,8 @@ confirmed with the owner first.
   goals no longer include *Make a GIF* or *Edit-friendly*; *Send by email (25 MB)* and *Keep as is* take their places.
 
 ## D-012: Movie House builds its own FFmpeg and libmpv, without libdvdcss
+> **Changed by D-017:** libdvdcss is kept. Movie House still builds its own FFmpeg and libmpv (trimmed, D-013).
+
 - **Context:** Both prebuilt Windows builds (FFmpeg-Builds GPL and shinchiro libmpv) statically link libdvdcss, which
   decrypts CSS-protected DVDs. Found on 3 Dec 2026 in their build scripts and in the binaries. Movie House ships no code that
   breaks copy protection.
@@ -101,3 +103,17 @@ confirmed with the owner first.
   with Movie House"), partial-file suffix (`.moviehouse-partial`) and the GitHub repository (`marcooctavian/movie-house`)
   use the new name. `docs/BRIEF.md` keeps the original wording. The local folder `C:\dev\Reel` and the Phase 1
   spike code keep the old name.
+
+## D-017: Keep libdvdcss: Movie House reads CSS-encrypted DVDs — decided by the owner, 4 Dec 2026
+- **Context:** D-012 removed libdvdcss so Movie House read unencrypted discs only. The owner needs encrypted DVDs too:
+  researching old and defunct videos often means discs that are out of print and exist nowhere else.
+- **Decision:** Keep libdvdcss in Movie House's FFmpeg and libmpv builds, as the upstream recipes build it. Movie House
+  still builds both itself (pinned, trimmed per D-013, source published). Blu-ray stays unencrypted only: no AACS or
+  BD+ keys or libraries. This replaces the brief's "unencrypted DVD" rule for DVDs; `docs/BRIEF.md` is left as written.
+- **Consequences:** `prepare.sh` no longer removes or patches libdvdcss and fails if upstream stops building it;
+  `scripts/check_dvdcss.py` now fails a build that lacks it. libdvdcss is GPL-2.0-or-later, compatible with
+  GPL-3.0-or-later, and is listed in `THIRD_PARTY_NOTICES.md`. Legal risk, noted for the owner (not legal advice):
+  in the US, DMCA section 1201 forbids circumventing CSS and, separately, distributing tools that do; Copyright Office
+  exemptions cover some research and preservation uses of circumvention but not distribution. A public repository and
+  release that ship libdvdcss can draw a takedown notice. The published FFmpeg build (`third_party/versions.json`) has
+  no libdvdcss until the next run of **Native build - FFmpeg**.
